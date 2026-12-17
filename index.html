@@ -1,0 +1,3145 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>THE LAST BELL (2027) — Cinema Yearbook Poster &amp; 35mm Reel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  --bg: #08080a;
+  --surface: #111115;
+  --surface-2: #18181f;
+  --paper: #f3ede2;
+  --paper-dim: rgba(243, 237, 226, 0.72);
+  --paper-faint: rgba(243, 237, 226, 0.14);
+  --crimson: #e11d48;
+  --amber: #f59e0b;
+  --gold: #fbbf24;
+  --emerald: #10b981;
+  --mono: 'JetBrains Mono', monospace;
+  --display: 'Anton', sans-serif;
+  --editorial: 'Instrument Serif', serif;
+  --script: 'Caveat', cursive;
+  --sans: 'Plus Jakarta Sans', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #030305;
+  color: var(--paper);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.6;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* =====================================================================
+   HỆ THỐNG NỀN HỆ MẶT TRỜI ĐIỆN ẢNH 35MM (CINEMA SOLAR ORBIT BACKDROP)
+   ===================================================================== */
+.outer-cinema-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 24%, rgba(245, 158, 11, 0.16) 0%, rgba(225, 29, 72, 0.08) 34%, transparent 65%),
+    radial-gradient(circle at 20% 80%, rgba(225, 29, 72, 0.12) 0%, transparent 48%),
+    radial-gradient(circle at 82% 72%, rgba(251, 191, 36, 0.1) 0%, transparent 50%),
+    #030305;
+}
+
+/* Lưới bàn soi phim mờ ảo */
+.light-table-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(243, 237, 226, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(243, 237, 226, 0.025) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0.85) 20%, rgba(0,0,0,0.15) 85%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0.85) 20%, rgba(0,0,0,0.15) 85%);
+}
+
+/* Khối Hệ Mặt Trời 35mm ở nền sau */
+.solar-reel-system {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  width: 760px;
+  height: 760px;
+  transform: translate(-50%, -50%) rotateX(18deg) rotateZ(-8deg);
+  transform-style: preserve-3d;
+}
+
+/* "Mặt trời" trung tâm: Ống kính / Ngôi sao điện ảnh */
+.solar-sun-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 112px;
+  height: 112px;
+  margin: -56px 0 0 -56px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffbeb 0%, var(--gold) 28%, var(--amber) 56%, rgba(225, 29, 72, 0.35) 78%, transparent 100%);
+  box-shadow:
+    0 0 45px rgba(245, 158, 11, 0.45),
+    0 0 110px rgba(225, 29, 72, 0.25);
+  animation: sunFlarePulse 4.8s ease-in-out infinite alternate;
+  display: grid;
+  place-items: center;
+}
+
+.solar-sun-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #08080a;
+  text-transform: uppercase;
+  background: rgba(243, 237, 226, 0.85);
+  padding: 2px 6px;
+  border-radius: 2px;
+}
+
+@keyframes sunFlarePulse {
+  0% { transform: scale(0.95); opacity: 0.82; }
+  100% { transform: scale(1.06); opacity: 1; }
+}
+
+/* Các vòng quỹ đạo kiểu lỗ phim / kính ngắm */
+.solar-orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  border: 1px dashed rgba(243, 237, 226, 0.16);
+  transform: translate(-50%, -50%);
+}
+
+.orbit-1 {
+  width: 250px;
+  height: 250px;
+  margin: -125px 0 0 -125px;
+  border-color: rgba(245, 158, 11, 0.24);
+  animation: orbitSpinCW 22s linear infinite;
+}
+
+.orbit-2 {
+  width: 410px;
+  height: 410px;
+  margin: -205px 0 0 -205px;
+  border-style: dotted;
+  border-color: rgba(225, 29, 72, 0.24);
+  animation: orbitSpinCCW 34s linear infinite;
+}
+
+.orbit-3 {
+  width: 580px;
+  height: 580px;
+  margin: -290px 0 0 -290px;
+  border-color: rgba(243, 237, 226, 0.12);
+  animation: orbitSpinCW 50s linear infinite;
+}
+
+.orbit-4 {
+  width: 730px;
+  height: 730px;
+  margin: -365px 0 0 -365px;
+  border-style: dashed;
+  border-color: rgba(251, 191, 36, 0.12);
+  animation: orbitSpinCCW 68s linear infinite;
+}
+
+@keyframes orbitSpinCW {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes orbitSpinCCW {
+  from { transform: translate(-50%, -50%) rotate(360deg); }
+  to { transform: translate(-50%, -50%) rotate(0deg); }
+}
+
+/* Các "hành tinh" là mảnh phim 35mm / thẻ kỷ yếu quay trên quỹ đạo */
+.film-planet {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 4px 7px;
+  background: rgba(17, 17, 21, 0.92);
+  border: 1px solid rgba(243, 237, 226, 0.35);
+  box-shadow: 0 0 16px rgba(245, 158, 11, 0.25);
+  font-family: var(--mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.film-planet.crimson-planet {
+  border-color: rgba(225, 29, 72, 0.7);
+  color: #fda4af;
+  box-shadow: 0 0 18px rgba(225, 29, 72, 0.35);
+}
+
+.film-planet.dot-planet {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 2px solid #08080a;
+}
+
+/* 2 Dải cuộn phim nhỏ gọn hai rìa */
+.side-film-track {
+  position: absolute;
+  top: -120px;
+  bottom: -120px;
+  width: 56px;
+  opacity: 0.22;
+  background-color: #09090c;
+  border-left: 1px solid rgba(245, 158, 11, 0.22);
+  border-right: 1px solid rgba(245, 158, 11, 0.22);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 10px,
+    rgba(243, 237, 226, 0.75) 10px,
+    rgba(243, 237, 226, 0.75) 22px,
+    transparent 22px,
+    transparent 36px
+  );
+  background-size: 6px 36px;
+  background-position: 4px 0;
+  background-repeat: repeat-y;
+}
+.side-film-track.left {
+  left: max(10px, calc(50vw - 320px));
+  animation: filmTrackScrollDown 12s linear infinite;
+}
+.side-film-track.right {
+  right: max(10px, calc(50vw - 320px));
+  animation: filmTrackScrollUp 12s linear infinite;
+}
+@keyframes filmTrackScrollDown {
+  from { transform: translateY(0); }
+  to { transform: translateY(108px); }
+}
+@keyframes filmTrackScrollUp {
+  from { transform: translateY(108px); }
+  to { transform: translateY(0); }
+}
+
+/* Hạt phim 35mm chuyển động */
+.film-grain {
+  position: fixed;
+  inset: -20%;
+  pointer-events: none;
+  z-index: 95;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grainShift 0.28s steps(2) infinite;
+}
+@keyframes grainShift {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-2%, 1%); }
+  50% { transform: translate(1%, -2%); }
+  75% { transform: translate(-1%, -1%); }
+  100% { transform: translate(2%, 2%); }
+}
+
+/* Luồng sáng máy chiếu */
+.projector-beam {
+  position: fixed;
+  top: -12vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 440px;
+  height: 115vh;
+  pointer-events: none;
+  z-index: 85;
+  background: radial-gradient(ellipse at 50% 0%, rgba(245, 158, 11, 0.1) 0%, rgba(225, 29, 72, 0.04) 48%, transparent 78%);
+  animation: beamFlicker 5.4s ease-in-out infinite;
+}
+@keyframes beamFlicker {
+  0%, 100% { opacity: 0.85; }
+  47% { opacity: 1; }
+  49% { opacity: 0.62; }
+  51% { opacity: 0.98; }
+}
+
+#cinema-canvas {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 440px;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 88;
+}
+
+.reel-progress {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 440px;
+  height: 3px;
+  background: rgba(243, 237, 226, 0.1);
+  z-index: 130;
+}
+.reel-progress i {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--amber), var(--crimson));
+  box-shadow: 0 0 10px var(--crimson);
+}
+
+.shutter-flash {
+  position: fixed;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1100;
+}
+.shutter-flash.flash { animation: flashBang 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+@keyframes flashBang {
+  0% { opacity: 0.95; }
+  100% { opacity: 0; }
+}
+
+.cinema-shell {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 440px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(245, 158, 11, 0.08), transparent 45%),
+    radial-gradient(circle at 50% 62%, rgba(225, 29, 72, 0.06), transparent 50%),
+    rgba(8, 8, 10, 0.92);
+  border-left: 1px solid rgba(243, 237, 226, 0.22);
+  border-right: 1px solid rgba(243, 237, 226, 0.22);
+  box-shadow: 0 0 90px rgba(0, 0, 0, 0.95);
+  overflow: hidden;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.cinema-shell.shake { animation: cameraShake 0.38s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
+@keyframes cameraShake {
+  10%, 90% { transform: translate3d(-2px, 1px, 0); }
+  20%, 80% { transform: translate3d(3px, -2px, 0); }
+  30%, 50%, 70% { transform: translate3d(-4px, 2px, 0); }
+  40%, 60% { transform: translate3d(4px, -1px, 0); }
+}
+
+/* Chế độ chuyển toàn bộ sang thước phim những bức ảnh */
+.cinema-shell.reel-mode > :not(#photo-reel-takeover):not(.sound-toggle) {
+  display: none !important;
+}
+
+.photo-reel-takeover {
+  display: none;
+  min-height: 100vh;
+  padding: 20px 18px 80px;
+  background: radial-gradient(circle at 50% 10%, rgba(225, 29, 72, 0.14), transparent 55%), #050507;
+  animation: reelTakeoverIn 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.cinema-shell.reel-mode .photo-reel-takeover {
+  display: block;
+}
+@keyframes reelTakeoverIn {
+  from { opacity: 0; transform: scale(1.03); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.takeover-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--paper-faint);
+  padding-bottom: 12px;
+  margin-bottom: 18px;
+}
+.takeover-back-btn {
+  background: var(--surface-2);
+  border: 1px solid rgba(243, 237, 226, 0.32);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+.takeover-back-btn:hover {
+  background: var(--crimson);
+  border-color: var(--crimson);
+  color: #fff;
+}
+
+.takeover-hero h2 {
+  font-family: var(--display);
+  font-size: 46px;
+  line-height: 0.94;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.takeover-hero h2 em {
+  font-style: normal;
+  color: var(--crimson);
+}
+.takeover-rsvp-banner {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border-left: 3px solid var(--gold);
+  font-size: 13.5px;
+  color: var(--paper-dim);
+}
+.takeover-rsvp-banner strong {
+  color: var(--gold);
+  font-family: var(--mono);
+  font-size: 11px;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.takeover-grid {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.takeover-frame {
+  background: #121217;
+  border: 1px solid rgba(243, 237, 226, 0.25);
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+.takeover-frame:hover {
+  transform: translateY(-4px);
+  border-color: var(--amber);
+}
+.takeover-frame img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+.takeover-frame-meta {
+  padding: 8px 9px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+}
+.takeover-frame-meta b {
+  display: block;
+  color: #fff;
+  font-size: 11px;
+}
+.takeover-frame-meta span {
+  color: var(--amber);
+}
+
+/* ===== 1. CLAPPERBOARD KỊCH TÍNH + FILM LEADER ĐẾM NGƯỢC CHẬM ===== */
+.clap-gate {
+  position: fixed;
+  inset: 0;
+  max-width: 440px;
+  margin: 0 auto;
+  z-index: 1000;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(245, 158, 11, 0.14), transparent 60%),
+    #060608;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 26px 22px 34px;
+  cursor: pointer;
+  transition: transform 0.85s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.5s ease 0.4s;
+}
+.clap-gate.cut {
+  transform: translateY(-105%);
+  opacity: 0;
+  pointer-events: none;
+}
+.clap-gate.impact {
+  animation: gateImpactShake 0.34s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+@keyframes gateImpactShake {
+  0% { transform: translate(0, 0) scale(1); }
+  20% { transform: translate(-7px, 4px) scale(1.015); }
+  45% { transform: translate(7px, -5px) scale(1.01); }
+  70% { transform: translate(-4px, 3px) scale(1); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+.clap-impact-flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.55), rgba(225, 29, 72, 0.25) 55%, transparent 80%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 8;
+}
+.clap-gate.snapping .clap-impact-flash {
+  animation: clapFlash 0.35s ease-out forwards;
+}
+@keyframes clapFlash {
+  0% { opacity: 0.9; }
+  100% { opacity: 0; }
+}
+
+.clap-top-bar {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--paper-dim);
+  border-bottom: 1px solid var(--paper-faint);
+  padding-bottom: 12px;
+}
+.rec-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--crimson);
+  font-weight: 700;
+}
+.rec-dot::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--crimson);
+  animation: blinkRec 0.9s infinite;
+}
+@keyframes blinkRec { 50% { opacity: 0.15; } }
+
+.leader-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, #1e1e26 0%, #060608 82%);
+  display: none;
+  place-items: center;
+  z-index: 12;
+}
+.leader-overlay.active { display: grid; }
+.leader-circle {
+  width: 196px;
+  height: 196px;
+  border-radius: 50%;
+  border: 3px solid var(--paper);
+  box-shadow: 0 0 0 10px rgba(243, 237, 226, 0.12), inset 0 0 36px rgba(0, 0, 0, 0.85);
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.leader-circle::before, .leader-circle::after {
+  content: '';
+  position: absolute;
+  background: rgba(243, 237, 226, 0.45);
+}
+.leader-circle::before { width: 100%; height: 1px; }
+.leader-circle::after { height: 100%; width: 1px; }
+.leader-sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(225, 29, 72, 0.45), transparent 65%);
+  animation: radarSpin 0.82s linear infinite;
+}
+@keyframes radarSpin { to { transform: rotate(360deg); } }
+.leader-num {
+  font-family: var(--display);
+  font-size: 96px;
+  color: var(--paper);
+  z-index: 2;
+  animation: popDigitSlow 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes popDigitSlow {
+  0% { transform: scale(1.45); opacity: 0.2; }
+  35% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(0.92); opacity: 0.82; }
+}
+.leader-sub {
+  position: absolute;
+  bottom: 48px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: var(--amber);
+  text-transform: uppercase;
+}
+
+.clapper-board {
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+  border: 2px solid var(--paper);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #101014;
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.85);
+  transition: transform 0.25s ease;
+}
+.clap-gate:hover .clapper-board { transform: translateY(-3px); }
+.clap-arm {
+  height: 34px;
+  background: repeating-linear-gradient(-55deg, var(--paper) 0 18px, #101014 18px 36px);
+  border-bottom: 2px solid var(--paper);
+  transform-origin: left bottom;
+  transform: rotate(-22deg);
+  transition: transform 0.13s cubic-bezier(0.2, 1.4, 0.35, 1);
+}
+.clap-gate.snapping .clap-arm { transform: rotate(0deg); }
+.clap-base-stripes {
+  height: 22px;
+  background: repeating-linear-gradient(55deg, var(--paper) 0 18px, #101014 18px 36px);
+  border-bottom: 2px solid var(--paper);
+}
+.clap-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  font-family: var(--mono);
+  font-size: 11px;
+}
+.clap-cell {
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(243, 237, 226, 0.25);
+  border-right: 1px solid rgba(243, 237, 226, 0.25);
+}
+.clap-cell:nth-child(2n) { border-right: none; }
+.clap-cell.full { grid-column: 1 / -1; border-right: none; }
+.clap-cell small {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: var(--paper-dim);
+  margin-bottom: 2px;
+}
+.clap-cell strong { font-size: 14px; color: #fff; letter-spacing: 0.04em; }
+.clap-action-btn {
+  position: relative;
+  overflow: hidden;
+  margin-top: 22px;
+  width: 100%;
+  padding: 15px;
+  background: var(--crimson);
+  color: #fff;
+  border: none;
+  font-family: var(--display);
+  font-size: 22px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.clap-action-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  animation: btnSheen 2.6s infinite;
+}
+@keyframes btnSheen {
+  0%, 60% { left: -100%; }
+  100% { left: 160%; }
+}
+
+.sound-toggle {
+  position: fixed;
+  bottom: 18px;
+  right: max(14px, calc(50vw - 206px));
+  z-index: 120;
+  padding: 8px 12px;
+  background: rgba(17, 17, 21, 0.9);
+  border: 1px solid rgba(243, 237, 226, 0.3);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.15s;
+}
+.sound-toggle:active { transform: scale(0.94); }
+.eq-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 10px; }
+.eq-bars i { width: 2px; height: 3px; background: var(--paper-dim); transition: height 0.2s; }
+.sound-toggle.active { border-color: var(--crimson); color: #fff; }
+.sound-toggle.active .eq-bars i {
+  background: var(--crimson);
+  animation: eqBounce 0.6s ease-in-out infinite alternate;
+}
+.sound-toggle.active .eq-bars i:nth-child(2) { animation-delay: 0.2s; }
+.sound-toggle.active .eq-bars i:nth-child(3) { animation-delay: 0.4s; }
+@keyframes eqBounce {
+  0% { height: 2px; }
+  100% { height: 10px; }
+}
+
+/* ===== 2. BÌA POSTER TẠP CHÍ BẤT ĐỐI XỨNG ===== */
+.poster-cover {
+  position: relative;
+  padding: 16px 18px 24px;
+  border-bottom: 1px solid var(--paper-faint);
+}
+.issue-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--paper-dim);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--paper-faint);
+}
+.issue-bar span b { color: var(--crimson); }
+
+.masthead { margin-top: 10px; overflow: hidden; }
+.masthead-kicker {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--editorial);
+  font-style: italic;
+  font-size: 22px;
+  color: var(--amber);
+}
+.title-mask { overflow: hidden; }
+.masthead h1 {
+  font-family: var(--display);
+  font-size: 86px;
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--paper);
+  margin: 4px 0 12px;
+  transform: translateY(105%);
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.cinema-shell.ready .masthead h1 { transform: translateY(0); }
+.masthead h1 em {
+  font-style: normal;
+  color: var(--crimson);
+  display: inline-block;
+  animation: neonPulse 3.5s ease-in-out infinite;
+}
+@keyframes neonPulse {
+  0%, 100% { text-shadow: 0 0 0 rgba(225, 29, 72, 0); }
+  50% { text-shadow: 0 0 22px rgba(225, 29, 72, 0.55); }
+}
+
+.cover-layout {
+  display: grid;
+  grid-template-columns: 1fr 94px;
+  gap: 12px;
+  align-items: stretch;
+  perspective: 900px;
+}
+.main-still {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  background: var(--surface-2);
+  border: 1px solid rgba(243, 237, 226, 0.28);
+  overflow: hidden;
+  transition: transform 0.16s ease-out;
+  transform-style: preserve-3d;
+}
+.main-still img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  animation: slowKenBurns 14s ease-in-out infinite alternate;
+}
+@keyframes slowKenBurns {
+  0% { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.07) translate(-1.5%, -1%); }
+}
+.still-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.22), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.viewfinder-corners::before, .viewfinder-corners::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: rgba(243, 237, 226, 0.75);
+  border-style: solid;
+  pointer-events: none;
+  z-index: 3;
+}
+.viewfinder-corners::before { top: 8px; right: 8px; border-width: 1.5px 1.5px 0 0; }
+.viewfinder-corners::after { bottom: 8px; left: 8px; border-width: 0 0 1.5px 1.5px; }
+
+.still-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 4;
+  background: var(--crimson);
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  padding: 4px 8px;
+}
+.still-timecode {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  z-index: 4;
+  background: rgba(8, 8, 10, 0.82);
+  color: var(--amber);
+  font-family: var(--mono);
+  font-size: 10px;
+  padding: 3px 7px;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.cover-rail {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-left: 1px solid var(--paper-faint);
+  padding-left: 10px;
+}
+.rail-block small {
+  display: block;
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--paper-dim);
+}
+.rail-block strong {
+  display: block;
+  font-family: var(--display);
+  font-size: 20px;
+  line-height: 1.05;
+  letter-spacing: 0.03em;
+  color: var(--paper);
+  margin-top: 2px;
+}
+.rail-vertical {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--crimson);
+  align-self: center;
+  padding: 8px 0;
+}
+
+.lead-billing {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--paper-faint);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+}
+.lead-billing h2 {
+  font-family: var(--editorial);
+  font-size: 36px;
+  line-height: 1;
+  font-weight: 400;
+  color: #fff;
+}
+.lead-billing p {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--paper-dim);
+  margin-top: 4px;
+}
+.rating-box {
+  border: 1.5px solid var(--paper);
+  padding: 4px 8px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.tech-spec-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 14px;
+  border: 1px solid var(--paper-faint);
+  background: rgba(255, 255, 255, 0.02);
+}
+.tech-spec-cell {
+  padding: 8px 10px;
+  border-right: 1px solid var(--paper-faint);
+  font-family: var(--mono);
+}
+.tech-spec-cell:last-child { border-right: none; }
+.tech-spec-cell small {
+  display: block;
+  font-size: 8px;
+  letter-spacing: 0.16em;
+  color: var(--paper-dim);
+}
+.tech-spec-cell b { font-size: 10.5px; color: var(--amber); }
+
+.kinetic-ticker {
+  background: var(--crimson);
+  color: #fff;
+  padding: 7px 0;
+  overflow: hidden;
+  white-space: nowrap;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+.ticker-track {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  animation: tickerRun 18s linear infinite;
+}
+@keyframes tickerRun { to { transform: translateX(-50%); } }
+
+/* ===== CÁC KHỐI NỘI DUNG ===== */
+.block {
+  padding: 28px 18px;
+  border-bottom: 1px solid var(--paper-faint);
+  position: relative;
+}
+.block-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--crimson);
+  margin-bottom: 14px;
+}
+.block-label span:last-child { color: var(--paper-dim); }
+
+.synopsis-quote {
+  font-family: var(--editorial);
+  font-size: 28px;
+  line-height: 1.24;
+  color: #fff;
+  margin-bottom: 14px;
+}
+.synopsis-quote i { color: var(--amber); }
+.synopsis-body {
+  font-size: 14.5px;
+  color: var(--paper-dim);
+  border-left: 2px solid var(--crimson);
+  padding-left: 14px;
+}
+
+/* ===== CHỮ KÝ DẬP CON DẤU NHƯ CONFIRMED NGAY DƯỚI ĐOẠN THƯ ===== */
+.sign-stamp-zone {
+  margin-top: 16px;
+  padding: 14px 16px;
+  background: rgba(243, 237, 226, 0.03);
+  border: 1px solid rgba(243, 237, 226, 0.16);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  min-height: 92px;
+  position: relative;
+  overflow: hidden;
+}
+.sign-stamp-left small {
+  display: block;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: var(--paper-dim);
+  text-transform: uppercase;
+}
+.sign-stamp-left span {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--amber);
+}
+.replay-stamp-btn {
+  margin-top: 6px;
+  background: transparent;
+  border: 1px solid rgba(243, 237, 226, 0.28);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 3px 8px;
+  cursor: pointer;
+}
+.replay-stamp-btn:hover {
+  background: var(--crimson);
+  border-color: var(--crimson);
+  color: #fff;
+}
+
+.ink-signature-stamp {
+  border: 3.5px solid var(--crimson);
+  box-shadow: inset 0 0 0 1.5px var(--crimson), 0 8px 20px rgba(225, 29, 72, 0.32);
+  background: rgba(243, 237, 226, 0.94);
+  color: var(--crimson);
+  padding: 6px 14px 5px;
+  transform: rotate(-10deg) scale(2.45);
+  opacity: 0;
+  text-align: center;
+  transition: transform 0.34s cubic-bezier(0.2, 1.45, 0.3, 1), opacity 0.2s;
+}
+.sign-stamp-zone.stamped .ink-signature-stamp {
+  opacity: 1;
+  transform: rotate(-10deg) scale(1);
+}
+.ink-signature-stamp .sig-name {
+  font-family: var(--script);
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  display: block;
+}
+.ink-signature-stamp .sig-sub {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  display: block;
+  margin-top: 2px;
+}
+
+.director-note {
+  margin-top: 16px;
+  margin-left: 24px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px dashed rgba(245, 158, 11, 0.45);
+  font-size: 13px;
+  color: var(--paper-dim);
+}
+.director-note span {
+  display: block;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: var(--amber);
+  margin-bottom: 4px;
+}
+
+/* ===== BĂNG THƯỚC PHIM ẢNH LUÔN CHẠY LIÊN TỤC ===== */
+.reel-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  gap: 8px;
+}
+.reel-code-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--amber);
+}
+.reel-live-pill {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--crimson);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.reel-live-pill::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--crimson);
+  animation: blinkRec 0.9s infinite;
+}
+
+.cel-reel-stage {
+  position: relative;
+  margin: 0 -18px;
+  padding: 14px 0;
+  background: #050507;
+  border-top: 1px solid rgba(243, 237, 226, 0.22);
+  border-bottom: 1px solid rgba(243, 237, 226, 0.22);
+  overflow: hidden;
+}
+
+.film-scanner-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, transparent, var(--crimson), var(--amber), transparent);
+  box-shadow: 0 0 14px var(--crimson);
+  z-index: 6;
+  pointer-events: none;
+  animation: scanAcross 4.8s ease-in-out infinite alternate;
+}
+@keyframes scanAcross {
+  0% { left: 8%; opacity: 0.45; }
+  50% { opacity: 0.95; }
+  100% { left: 92%; opacity: 0.45; }
+}
+
+.cel-strip-scroll {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 6px 18px;
+  scrollbar-width: none;
+}
+.cel-strip-scroll::-webkit-scrollbar { display: none; }
+
+.cel-frame {
+  flex: 0 0 156px;
+  background: #141419;
+  border: 1px solid rgba(243, 237, 226, 0.24);
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.15), border-color 0.25s, box-shadow 0.25s;
+}
+.cel-frame:hover {
+  transform: translateY(-4px) scale(1.02);
+  border-color: var(--amber);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.65);
+}
+.cel-frame:active { transform: scale(0.96); }
+
+.cel-perfs {
+  height: 11px;
+  background: repeating-linear-gradient(
+    90deg,
+    #050507 0 5px,
+    rgba(243, 237, 226, 0.72) 5px 12px,
+    #050507 12px 18px
+  );
+  border-bottom: 1px solid rgba(243, 237, 226, 0.14);
+}
+.cel-perfs.bottom {
+  border-bottom: none;
+  border-top: 1px solid rgba(243, 237, 226, 0.14);
+}
+
+.cel-pic {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #0b0b0e;
+}
+.cel-pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease, filter 0.35s ease;
+}
+.cel-frame:hover .cel-pic img {
+  transform: scale(1.08);
+  filter: contrast(1.08) saturate(1.12);
+}
+
+.cel-footer {
+  padding: 7px 9px 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 9.5px;
+}
+.cel-footer b { color: #fff; }
+.cel-footer span { color: var(--crimson); font-weight: 700; }
+
+/* Lightbox xem thước phim phóng to */
+.reel-lightbox {
+  position: fixed;
+  inset: 0;
+  max-width: 440px;
+  margin: 0 auto;
+  z-index: 1080;
+  background: rgba(4, 4, 6, 0.94);
+  backdrop-filter: blur(10px);
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  padding: 22px 18px;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+.reel-lightbox.open {
+  display: flex;
+  opacity: 1;
+}
+.lb-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--amber);
+  margin-bottom: 12px;
+}
+.lb-close {
+  background: var(--crimson);
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.lb-frame-box {
+  border: 2px solid var(--paper);
+  background: #0d0d11;
+  padding: 8px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+  transform: scale(0.92);
+  transition: transform 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+}
+.reel-lightbox.open .lb-frame-box { transform: scale(1); }
+.lb-frame-box img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+.lb-info { margin-top: 14px; }
+.lb-info h4 {
+  font-family: var(--editorial);
+  font-size: 30px;
+  font-weight: 400;
+  color: #fff;
+  line-height: 1.1;
+}
+.lb-info p {
+  font-size: 13.5px;
+  color: var(--paper-dim);
+  margin-top: 6px;
+}
+.lb-exif {
+  margin-top: 10px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--amber);
+  letter-spacing: 0.1em;
+}
+.lb-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 18px;
+}
+.lb-nav button {
+  padding: 12px;
+  background: var(--surface-2);
+  border: 1px solid rgba(243, 237, 226, 0.3);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+.lb-nav button:active { transform: scale(0.96); }
+.lb-nav button:hover { background: var(--crimson); border-color: var(--crimson); }
+
+/* ===== STORYBOARD 10 CẢNH QUAY & PHỤ ĐỀ ===== */
+.filmstrip-wrap {
+  margin: 0 -18px;
+  padding: 18px 18px;
+  background: #040405;
+  position: relative;
+  border-top: 1px solid rgba(243, 237, 226, 0.2);
+  border-bottom: 1px solid rgba(243, 237, 226, 0.2);
+}
+.sprockets {
+  height: 8px;
+  margin: 0 -18px;
+  background-image: repeating-linear-gradient(90deg, transparent 0 10px, rgba(243, 237, 226, 0.5) 10px 22px, transparent 22px 32px);
+}
+.sprockets.top { margin-bottom: 12px; }
+.sprockets.bot { margin-top: 12px; }
+
+.filmstrip-scroll {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 4px 0;
+  scrollbar-width: none;
+}
+.filmstrip-scroll::-webkit-scrollbar { display: none; }
+
+.scene-frame {
+  flex: 0 0 210px;
+  scroll-snap-align: start;
+  background: var(--surface);
+  border: 1px solid rgba(243, 237, 226, 0.2);
+  padding: 9px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.2, 0.85, 0.3, 1.1), border-color 0.25s, box-shadow 0.25s;
+}
+.scene-frame.selected {
+  border-color: var(--crimson);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 26px rgba(225, 29, 72, 0.28);
+}
+.scene-thumb {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #1c1c22;
+}
+.scene-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(0.75) contrast(1.08);
+  transition: transform 0.5s ease, filter 0.4s ease;
+}
+.scene-frame.selected .scene-thumb img {
+  transform: scale(1.06);
+  filter: saturate(1.15) contrast(1.05);
+}
+.scene-code {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--amber);
+  margin-top: 7px;
+}
+.scene-frame h4 {
+  font-family: var(--editorial);
+  font-size: 20px;
+  font-weight: 400;
+  color: #fff;
+  margin-top: 2px;
+}
+
+.scene-caption-box {
+  margin-top: 14px;
+  padding: 14px 16px;
+  background: #050507;
+  border: 1px solid rgba(243, 237, 226, 0.22);
+  border-left: 3px solid var(--crimson);
+  font-size: 13.5px;
+  color: var(--paper-dim);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.scene-caption-box.swap {
+  opacity: 0.35;
+  transform: translateX(6px);
+}
+.scene-caption-box strong {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 4px;
+}
+
+/* ===== CALL SHEET ===== */
+.call-table { border-top: 1px solid var(--paper); }
+.call-item { border-bottom: 1px solid var(--paper-faint); }
+.call-row {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: inherit;
+  text-align: left;
+  display: grid;
+  grid-template-columns: 62px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 13px 6px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.25s, padding-left 0.25s;
+}
+.call-row:hover {
+  background: rgba(243, 237, 226, 0.04);
+  padding-left: 11px;
+}
+.call-row time {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--amber);
+}
+.call-row b { font-size: 14px; font-weight: 600; color: #fff; display: block; }
+.call-row-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--paper-dim);
+  text-transform: uppercase;
+}
+.call-chevron {
+  color: var(--amber);
+  font-weight: 700;
+  transition: transform 0.25s ease;
+}
+.call-item.open .call-chevron {
+  transform: rotate(90deg);
+  color: var(--crimson);
+}
+.call-detail-panel {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  padding: 0 12px;
+  background: rgba(24, 24, 31, 0.65);
+  border-left: 2px solid var(--amber);
+  margin: 0 6px;
+  font-size: 13px;
+  color: var(--paper-dim);
+  transition: max-height 0.35s ease, opacity 0.3s ease, padding 0.35s ease, margin 0.35s ease;
+}
+.call-item.open .call-detail-panel {
+  max-height: 160px;
+  opacity: 1;
+  padding: 10px 12px;
+  margin: 0 6px 12px;
+}
+.call-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--amber);
+}
+
+.wardrobe-strip {
+  margin-top: 16px;
+  padding: 12px 14px;
+  background: var(--surface-2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.wardrobe-strip small {
+  display: block;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  color: var(--paper-dim);
+  text-transform: uppercase;
+}
+.wardrobe-strip strong { font-size: 13px; color: #fff; }
+.swatches { display: flex; gap: 6px; }
+.swatches i {
+  width: 18px;
+  height: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  display: block;
+  transition: transform 0.25s;
+}
+.wardrobe-strip:hover .swatches i { transform: scale(1.18) rotate(8deg); }
+
+/* ===== CẢNH QUẤN LỊCH THÁNG 1/2027 & BÚT KHOANH 10/1 ===== */
+.cal-scene-card {
+  background: var(--paper);
+  color: #0d0d10;
+  border: 2px solid var(--paper);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+  cursor: pointer;
+}
+.cal-top-bar {
+  background: #0d0d10;
+  color: var(--paper);
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.cal-top-bar b { color: var(--gold); font-size: 11.5px; }
+.cal-month-head {
+  padding: 14px 16px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1.5px solid #0d0d10;
+}
+.cal-month-head h4 {
+  font-family: var(--display);
+  font-size: 28px;
+  letter-spacing: 0.03em;
+  line-height: 1;
+}
+.cal-month-head span {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--crimson);
+}
+.cal-scroll-track {
+  padding: 12px 14px 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.cal-scroll-track::-webkit-scrollbar { display: none; }
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(38px, 1fr));
+  gap: 5px;
+  min-width: 296px;
+}
+.cal-dow {
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 700;
+  color: #52525b;
+  padding-bottom: 4px;
+}
+.cal-day {
+  position: relative;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: #18181b;
+  border-radius: 4px;
+}
+.cal-day.muted { color: rgba(24, 24, 27, 0.32); }
+.cal-day.target-10 {
+  color: var(--crimson);
+  font-weight: 700;
+  font-size: 14px;
+}
+.circle-pen-svg {
+  position: absolute;
+  inset: -7px -9px;
+  width: calc(100% + 18px);
+  height: calc(100% + 14px);
+  pointer-events: none;
+  z-index: 4;
+}
+.circle-pen-stroke {
+  fill: none;
+  stroke: var(--crimson);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+}
+.cal-scene-card.circled .circle-pen-stroke {
+  animation: drawCirclePen 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes drawCirclePen {
+  0% { stroke-dashoffset: 220; }
+  100% { stroke-dashoffset: 0; }
+}
+.cal-bottom-note {
+  padding: 10px 16px;
+  background: #e7dfd1;
+  border-top: 1px dashed rgba(13, 13, 16, 0.28);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 10px;
+}
+.cal-bottom-note strong { color: var(--crimson); }
+
+/* ===== VÉ RẠP & CHỮ CONFIRMED TO NỔI BẬT ===== */
+.cinema-ticket {
+  background: var(--paper);
+  color: #0d0d10;
+  position: relative;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+}
+.ticket-main { padding: 20px 18px 18px; position: relative; }
+.ticket-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #0d0d10;
+  padding-bottom: 10px;
+}
+.ticket-header strong {
+  font-family: var(--display);
+  font-size: 24px;
+  letter-spacing: 0.04em;
+}
+.ticket-header span {
+  background: var(--crimson);
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+}
+.ticket-specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 14px;
+}
+.ticket-specs small {
+  display: block;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #555;
+}
+.ticket-specs b {
+  font-family: var(--display);
+  font-size: 20px;
+  letter-spacing: 0.02em;
+  color: #0d0d10;
+}
+
+.countdown-strip {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1.5px solid #0d0d10;
+}
+.cd-unit {
+  padding: 8px 4px;
+  text-align: center;
+  border-right: 1px solid #0d0d10;
+}
+.cd-unit:last-child { border-right: none; }
+.cd-unit b {
+  display: block;
+  font-family: var(--display);
+  font-size: 24px;
+  line-height: 1;
+}
+.cd-unit span {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.vip-stamp {
+  position: absolute;
+  top: 54px;
+  right: 10px;
+  z-index: 8;
+  border: 4px solid var(--crimson);
+  box-shadow: inset 0 0 0 2px var(--crimson), 0 10px 24px rgba(225, 29, 72, 0.35);
+  color: var(--crimson);
+  padding: 6px 14px;
+  font-family: var(--display);
+  font-size: 32px;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: rotate(-13deg) scale(2.5);
+  opacity: 0;
+  pointer-events: none;
+  background: rgba(243, 237, 226, 0.92);
+  transition: transform 0.38s cubic-bezier(0.2, 1.45, 0.3, 1), opacity 0.22s;
+}
+.cinema-ticket.teared .vip-stamp {
+  opacity: 1;
+  transform: rotate(-13deg) scale(1);
+}
+
+.ticket-perf {
+  position: relative;
+  height: 22px;
+  display: flex;
+  align-items: center;
+}
+.ticket-perf::before, .ticket-perf::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--bg);
+}
+.ticket-perf::before { left: -10px; }
+.ticket-perf::after { right: -10px; }
+.ticket-perf hr {
+  width: 100%;
+  border: none;
+  border-top: 2px dashed rgba(13, 13, 16, 0.35);
+}
+
+.ticket-stub {
+  padding: 14px 18px 18px;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ticket-stub.torn {
+  transform: translate(18px, 16px) rotate(3deg);
+  border-top: 2px dashed var(--crimson);
+}
+
+.tear-slider {
+  position: relative;
+  height: 46px;
+  background: #0d0d10;
+  color: var(--paper);
+  overflow: hidden;
+  user-select: none;
+  touch-action: pan-y;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tear-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0%;
+  background: linear-gradient(90deg, var(--crimson), #be123c);
+}
+.tear-label {
+  position: relative;
+  z-index: 2;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding-left: 28px;
+}
+.tear-knob {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  bottom: 4px;
+  width: 38px;
+  z-index: 3;
+  background: var(--gold);
+  color: #0d0d10;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  cursor: grab;
+  transition: transform 0.12s ease;
+}
+.tear-slider.done .tear-fill { width: 100% !important; }
+.tear-slider.done .tear-knob { display: none; }
+.tear-slider.done .tear-label { padding-left: 0; color: #fff; }
+
+.vip-reward-banner {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  margin-top: 0;
+  padding: 0 14px;
+  background: linear-gradient(135deg, #1a1206 0%, #2a0912 100%);
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  transition: max-height 0.55s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease, margin-top 0.45s ease, padding 0.45s ease;
+}
+.vip-reward-banner.show {
+  max-height: 150px;
+  opacity: 1;
+  margin-top: 14px;
+  padding: 14px;
+}
+.vip-reward-banner small {
+  display: block;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+.vip-reward-banner strong {
+  display: block;
+  font-family: var(--editorial);
+  font-size: 23px;
+  font-weight: 400;
+  color: #fff;
+  margin-top: 2px;
+}
+.vip-reward-banner p {
+  font-size: 13px;
+  color: var(--paper-dim);
+  margin-top: 4px;
+}
+
+.ticket-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+.ticket-links a, .ticket-links button {
+  padding: 10px;
+  border: 1.5px solid #0d0d10;
+  background: transparent;
+  color: #0d0d10;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+}
+.ticket-links a:active, .ticket-links button:active { transform: scale(0.96); }
+.ticket-links a:hover, .ticket-links button:hover {
+  background: #0d0d10;
+  color: var(--paper);
+}
+
+/* ===== LƯU BÚT CÓ XÁC NHẬN THAM GIA HAY KHÔNG ===== */
+.rsvp-picker {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  margin-bottom: 10px;
+}
+.rsvp-opt {
+  padding: 9px 6px;
+  background: var(--surface);
+  border: 1px solid rgba(243, 237, 226, 0.22);
+  color: var(--paper-dim);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.rsvp-opt.active[data-rsvp="yes"] {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: var(--emerald);
+  color: #6ee7b7;
+}
+.rsvp-opt.active[data-rsvp="maybe"] {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: var(--amber);
+  color: var(--gold);
+}
+.rsvp-opt.active[data-rsvp="no"] {
+  background: rgba(225, 29, 72, 0.16);
+  border-color: var(--crimson);
+  color: #fda4af;
+}
+
+.review-form input, .review-form textarea {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid rgba(243, 237, 226, 0.25);
+  color: #fff;
+  padding: 12px;
+  margin-bottom: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.25s;
+}
+.review-form input:focus, .review-form textarea:focus { border-color: var(--crimson); }
+.review-submit {
+  width: 100%;
+  padding: 13px;
+  background: var(--paper);
+  color: #08080a;
+  border: none;
+  font-family: var(--display);
+  font-size: 19px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+}
+.review-submit:active { transform: scale(0.98); }
+.review-submit:hover { background: var(--crimson); color: #fff; }
+.review-feed {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.review-card {
+  padding: 12px 14px;
+  background: var(--surface);
+  border-left: 3px solid var(--amber);
+  font-size: 13.5px;
+  color: var(--paper-dim);
+  animation: slideNoteIn 0.45s cubic-bezier(0.2, 0.85, 0.3, 1.1);
+}
+@keyframes slideNoteIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.review-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.review-card strong {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: #fff;
+}
+.rsvp-badge {
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 2px;
+  text-transform: uppercase;
+}
+.rsvp-badge.yes { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid var(--emerald); }
+.rsvp-badge.maybe { background: rgba(245, 158, 11, 0.2); color: var(--gold); border: 1px solid var(--amber); }
+.rsvp-badge.no { background: rgba(225, 29, 72, 0.2); color: #fda4af; border: 1px solid var(--crimson); }
+
+.billing-footer {
+  padding: 34px 18px 68px;
+  text-align: center;
+  background: #050507;
+}
+.billing-credits {
+  font-family: var(--mono);
+  font-size: 9px;
+  line-height: 1.75;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(243, 237, 226, 0.45);
+  max-width: 360px;
+  margin: 0 auto 20px;
+}
+.billing-credits b { color: rgba(243, 237, 226, 0.85); font-weight: 700; }
+.billing-footer h3 {
+  font-family: var(--display);
+  font-size: 42px;
+  letter-spacing: 0.04em;
+  color: var(--paper);
+  line-height: 1;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+<body>
+
+<!-- HỆ MẶT TRỜI ĐIỆN ẢNH 35MM Ở NỀN -->
+<div class="outer-cinema-backdrop">
+  <div class="light-table-grid"></div>
+  <div class="side-film-track left"></div>
+  <div class="side-film-track right"></div>
+
+  <div class="solar-reel-system" id="solar-reel-system">
+    <div class="solar-sun-core">
+      <span class="solar-sun-label">24 FPS</span>
+    </div>
+
+    <div class="solar-orbit orbit-1">
+      <div class="film-planet">35MM</div>
+      <div class="film-planet dot-planet" style="top:100%;left:50%"></div>
+    </div>
+
+    <div class="solar-orbit orbit-2">
+      <div class="film-planet crimson-planet">12C10</div>
+      <div class="film-planet" style="top:50%;left:100%">10.01</div>
+      <div class="film-planet dot-planet" style="top:50%;left:0%"></div>
+    </div>
+
+    <div class="solar-orbit orbit-3">
+      <div class="film-planet">LAST BELL</div>
+      <div class="film-planet crimson-planet" style="top:100%;left:25%">KODAK 5219</div>
+      <div class="film-planet" style="top:20%;left:92%">2027</div>
+    </div>
+
+    <div class="solar-orbit orbit-4">
+      <div class="film-planet dot-planet" style="top:15%;left:15%"></div>
+      <div class="film-planet" style="top:85%;left:85%">ANAMORPHIC</div>
+    </div>
+  </div>
+</div>
+
+<div class="film-grain"></div>
+<div class="projector-beam"></div>
+<div class="reel-progress"><i id="progress-bar"></i></div>
+<div class="shutter-flash" id="shutter-flash"></div>
+<canvas id="cinema-canvas"></canvas>
+
+<!-- 1. BẢNG ĐẬP PHIM MỞ MÀN + FILM LEADER ĐẾM NGƯỢC -->
+<div class="clap-gate" id="clap-gate">
+  <div class="clap-impact-flash"></div>
+
+  <div class="leader-overlay" id="leader-overlay">
+    <div class="leader-circle">
+      <div class="leader-sweep"></div>
+      <div class="leader-num" id="leader-num">3</div>
+    </div>
+    <div class="leader-sub">ROLLING FILM · COUNTDOWN</div>
+  </div>
+
+  <div class="clap-top-bar">
+    <span class="rec-dot">REC 35MM</span>
+    <span>SCENE 12C10 · TAKE 01</span>
+  </div>
+
+  <div>
+    <div class="clapper-board">
+      <div class="clap-arm"></div>
+      <div class="clap-base-stripes"></div>
+      <div class="clap-grid">
+        <div class="clap-cell full">
+          <small>PRODUCTION / BỘ PHIM</small>
+          <strong>THE LAST BELL — KỶ YẾU 2027</strong>
+        </div>
+        <div class="clap-cell">
+          <small>STARRING / KHÁCH MỜI</small>
+          <strong id="clap-guest">BẠN THÂN MẾN</strong>
+        </div>
+        <div class="clap-cell">
+          <small>DIRECTOR / NHÂN VẬT</small>
+          <strong>VŨ TUẤN ANH</strong>
+        </div>
+        <div class="clap-cell">
+          <small>DATE / NGÀY QUAY</small>
+          <strong>10 . 01 . 2027</strong>
+        </div>
+        <div class="clap-cell">
+          <small>LOCATION / BỐI CẢNH</small>
+          <strong>CHUYÊN LÊ QUÝ ĐÔN</strong>
+        </div>
+      </div>
+    </div>
+    <button class="clap-action-btn" id="start-action-btn" type="button">🎬 ĐẬP BẢNG &amp; BẮT ĐẦU</button>
+  </div>
+
+  <div class="clap-top-bar" style="border-bottom:none;border-top:1px solid var(--paper-faint);padding-top:12px">
+    <span>KODAK VISION3 500T</span>
+    <span>24 FPS · ANAMORPHIC</span>
+  </div>
+</div>
+
+<!-- LIGHTBOX XEM THƯỚC PHIM PHÓNG TO -->
+<div class="reel-lightbox" id="reel-lightbox" role="dialog" aria-modal="true">
+  <div class="lb-top">
+    <span id="lb-code">FRAME #01 · 35MM</span>
+    <button class="lb-close" id="lb-close" type="button">✕ ĐÓNG</button>
+  </div>
+  <div class="lb-frame-box">
+    <img id="lb-img" alt="Khung phim phóng to">
+  </div>
+  <div class="lb-info">
+    <h4 id="lb-title">Khoảnh khắc thanh xuân</h4>
+    <p id="lb-note">Chi tiết khung hình kỷ yếu.</p>
+    <div class="lb-exif" id="lb-exif">50MM · F/1.8 · 1/250S · ISO 400</div>
+  </div>
+  <div class="lb-nav">
+    <button id="lb-prev" type="button">← FRAME TRƯỚC</button>
+    <button id="lb-next" type="button">FRAME SAU →</button>
+  </div>
+</div>
+
+<!-- NÚT ÂM THANH -->
+<button class="sound-toggle" id="sound-btn" type="button">
+  <span class="eq-bars"><i></i><i></i><i></i></span>
+  <span id="sound-label">SOUND: OFF</span>
+</button>
+
+<main class="cinema-shell" id="cinema-shell">
+  <!-- GIAO DIỆN CHUYỂN TOÀN BỘ SANG THƯỚC PHIM NHỮNG BỨC ẢNH SAU KHI GỬI LƯU BÚT -->
+  <section class="photo-reel-takeover" id="photo-reel-takeover">
+    <div class="takeover-top">
+      <span class="rec-dot">35MM PHOTO REEL</span>
+      <button class="takeover-back-btn" id="back-to-poster-btn" type="button">← VỀ POSTER</button>
+    </div>
+
+    <div class="takeover-hero">
+      <h2>35MM PHOTO <em>REEL</em></h2>
+      <p style="font-size:13.5px;color:var(--paper-dim);margin-top:6px">
+        Toàn bộ khung hình kỷ yếu lớp 12C10 đã sẵn sàng. Chạm vào từng bức ảnh để xem phóng to.
+      </p>
+      <div class="takeover-rsvp-banner" id="takeover-rsvp-banner">
+        <strong>✦ ĐÃ GHI NHẬN XÁC NHẬN &amp; LỜI NHẮN</strong>
+        <span id="takeover-rsvp-detail">Cảm ơn bạn đã gửi xác nhận tham gia!</span>
+      </div>
+    </div>
+
+    <div class="takeover-grid" id="takeover-grid"></div>
+  </section>
+
+  <!-- 2. BÌA POSTER TẠP CHÍ -->
+  <header class="poster-cover">
+    <div class="issue-bar">
+      <span>VOL. 27 · <b>SPECIAL ISSUE</b></span>
+      <span>ĐIỆN BIÊN, VN</span>
+    </div>
+
+    <div class="masthead">
+      <div class="masthead-kicker">
+        <span>A Class of 2027 Film</span>
+        <span>09:00 AM</span>
+      </div>
+      <div class="title-mask">
+        <h1>THE LAST <em>BELL</em></h1>
+      </div>
+    </div>
+
+    <div class="cover-layout" id="tilt-stage">
+      <div class="main-still viewfinder-corners" id="main-still">
+        <span class="still-tag">PREMIERE</span>
+        <img id="cover-still-img" alt="Poster Kỷ Yếu 12C10">
+        <div class="still-glare" id="still-glare"></div>
+        <span class="still-timecode" id="live-tc">00:12:10:27</span>
+      </div>
+
+      <aside class="cover-rail">
+        <div class="rail-block">
+          <small>Date</small>
+          <strong>10/01</strong>
+        </div>
+        <div class="rail-block">
+          <small>Class</small>
+          <strong>12C10</strong>
+        </div>
+        <div class="rail-vertical">SHOT ON 35MM FILM</div>
+        <div class="rail-block">
+          <small>Year</small>
+          <strong>2027</strong>
+        </div>
+      </aside>
+    </div>
+
+    <div class="tech-spec-grid">
+      <div class="tech-spec-cell"><small>FORMAT</small><b>35MM ANAMORPHIC</b></div>
+      <div class="tech-spec-cell"><small>RATIO</small><b>2.39 : 1 CINEMA</b></div>
+      <div class="tech-spec-cell"><small>EDITION</small><b>12C10 ARCHIVE</b></div>
+    </div>
+
+    <div class="lead-billing">
+      <div>
+        <h2>Vũ Tuấn Anh</h2>
+        <p>THPT Chuyên Lê Quý Đôn · Niên khóa 24–27</p>
+      </div>
+      <div class="rating-box">PG-18 · KỶ YẾU</div>
+    </div>
+  </header>
+
+  <!-- DẢI CHỮ CHẠY -->
+  <div class="kinetic-ticker">
+    <div class="ticker-track">
+      ✦ THE LAST BELL 2027 ✦ LỄ CHỤP ẢNH KỶ YẾU 12C10 ✦ 10.01.2027 · 09:00 AM ✦ THPT CHUYÊN LÊ QUÝ ĐÔN ✦ THE LAST BELL 2027 ✦ LỄ CHỤP ẢNH KỶ YẾU 12C10 ✦ 10.01.2027 · 09:00 AM ✦ THPT CHUYÊN LÊ QUÝ ĐÔN &nbsp;
+    </div>
+  </div>
+
+  <!-- 3. LỜI TỰA PHIM + CON DẤU CHỮ KÍ VŨ TUẤN ANH NGAY DƯỚI ĐOẠN THƯ -->
+  <section class="block reveal">
+    <div class="block-label">
+      <span>01 / SYNOPSIS</span>
+      <span>THƯ MỜI THAM DỰ</span>
+    </div>
+    <p class="synopsis-quote">
+      “Ba năm dưới mái trường không chỉ là những trang sách, mà là <i>thước phim thanh xuân</i> rực rỡ nhất.”
+    </p>
+    <p class="synopsis-body">
+      Thân gửi <strong style="color:#fff" id="guest-copy">Bạn</strong>, trước khi tiếng trống cuối cùng khép lại những năm tháng học trò tại Chuyên Lê Quý Đôn, mình trân trọng mời bạn tới góp mặt trong buổi chụp ảnh kỷ yếu của tập thể 12C10 để cùng lưu lại những khung hình đẹp nhất.
+    </p>
+
+    <div class="sign-stamp-zone" id="sign-stamp-zone">
+      <div class="sign-stamp-left">
+        <small>SIGNED &amp; SEALED</small>
+        <span>ĐẠO DIỄN / NHÂN VẬT</span>
+        <button class="replay-stamp-btn" id="replay-stamp-btn" type="button">↻ DẬP LẠI</button>
+      </div>
+      <div class="ink-signature-stamp" id="ink-signature-stamp">
+        <span class="sig-name">Vũ Tuấn Anh</span>
+        <span class="sig-sub">CLASS 12C10 · 2027</span>
+      </div>
+    </div>
+
+    <div class="director-note">
+      <span>// DIRECTOR'S NOTE</span>
+      Có mặt sớm 15 phút để chọn góc ánh sáng đẹp nhất và cùng 12C10 tạo dáng cho những thước phim khó quên.
+    </div>
+  </section>
+
+  <!-- 4. BĂNG THƯỚC PHIM ẢNH LUÔN CHẠY -->
+  <section class="block reveal">
+    <div class="block-label">
+      <span>02 / 35MM FILM REEL</span>
+      <span>BĂNG THƯỚC PHIM ẢNH</span>
+    </div>
+
+    <div class="reel-toolbar">
+      <span class="reel-code-tag">KODAK 5219 · CHẠM FRAME ĐỂ PHÓNG TO</span>
+      <span class="reel-live-pill">CONTINUOUS REEL</span>
+    </div>
+
+    <div class="cel-reel-stage" id="cel-stage">
+      <div class="film-scanner-line"></div>
+      <div class="cel-strip-scroll" id="cel-strip"></div>
+    </div>
+  </section>
+
+  <!-- 5. CUỘN PHIM STORYBOARD (10 CẢNH QUAY) & PHỤ ĐỀ -->
+  <section class="block reveal">
+    <div class="block-label">
+      <span>03 / STORYBOARD (10 SCENES)</span>
+      <span>CHỌN CẢNH QUAY</span>
+    </div>
+
+    <div class="filmstrip-wrap">
+      <div class="sprockets top" id="sprocket-top"></div>
+      <div class="filmstrip-scroll" id="filmstrip"></div>
+      <div class="sprockets bot" id="sprocket-bot"></div>
+    </div>
+
+    <div class="scene-caption-box" id="scene-detail">
+      <strong id="sd-tag">SUBTITLE · SCENE 01 · 09:00 AM</strong>
+      <span id="sd-desc">Những khung hình trong trẻo nhất dưới nắng sớm sân trường Chuyên Lê Quý Đôn.</span>
+    </div>
+  </section>
+
+  <!-- 6. CALL SHEET -->
+  <section class="block reveal">
+    <div class="block-label">
+      <span>04 / CALL SHEET</span>
+      <span>CHẠM ĐỂ XEM CHI TIẾT</span>
+    </div>
+
+    <div class="call-table" id="call-table"></div>
+
+    <div class="wardrobe-strip">
+      <div>
+        <small>Dress Code Khách Mời</small>
+        <strong>Đen · Trắng Kem · Be Tối Giản</strong>
+      </div>
+      <div class="swatches">
+        <i style="background:#08080a"></i>
+        <i style="background:#f3ede2"></i>
+        <i style="background:#d6c7b2"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6.5 CẢNH QUẤN LỊCH THÁNG 1/2027 & BÚT KHOANH 10/1 -->
+  <section class="block reveal" id="calendar-scene-block">
+    <div class="block-label">
+      <span>04.5 / CALENDAR REEL</span>
+      <span>THÁNG 1 · 2027</span>
+    </div>
+
+    <div class="cal-scene-card" id="cal-scene-card" title="Chạm để khoanh lại ngày 10/1">
+      <div class="cal-top-bar">
+        <span>✦ SAVE THE DATE</span>
+        <b>JANUARY · 2027</b>
+      </div>
+      <div class="cal-month-head">
+        <h4>THÁNG 01 / 2027</h4>
+        <span>MARKED: 10/01</span>
+      </div>
+      <div class="cal-scroll-track">
+        <div class="cal-grid" id="cal-grid"></div>
+      </div>
+      <div class="cal-bottom-note">
+        <span>✒ BÚT KHOANH NGÀY BẤM MÁY: <strong>10/01/2027</strong></span>
+        <span>09:00 AM</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. VÉ RẠP CHIẾU PHIM -->
+  <section class="block reveal">
+    <div class="block-label">
+      <span>05 / ADMISSION TICKET</span>
+      <span>XÉ VÉ NHẬN THẺ VIP</span>
+    </div>
+
+    <div class="cinema-ticket" id="cinema-ticket">
+      <div class="vip-stamp">CONFIRMED</div>
+      <div class="ticket-main">
+        <div class="ticket-header">
+          <strong>VIP PASS · 12C10</strong>
+          <span>ROW A · SEAT 27</span>
+        </div>
+
+        <div class="ticket-specs">
+          <div>
+            <small>Khách mời danh dự</small>
+            <b id="guest-ticket">BẠN</b>
+          </div>
+          <div>
+            <small>Thời gian bấm máy</small>
+            <b>09:00 · 10/01/2027</b>
+          </div>
+          <div style="grid-column:1/-1">
+            <small>Bối cảnh chính</small>
+            <b>TRƯỜNG THPT CHUYÊN LÊ QUÝ ĐÔN, ĐIỆN BIÊN</b>
+          </div>
+        </div>
+
+        <div class="countdown-strip">
+          <div class="cd-unit"><b id="d-num">00</b><span>Ngày</span></div>
+          <div class="cd-unit"><b id="h-num">00</b><span>Giờ</span></div>
+          <div class="cd-unit"><b id="m-num">00</b><span>Phút</span></div>
+          <div class="cd-unit"><b id="s-num">00</b><span>Giây</span></div>
+        </div>
+      </div>
+
+      <div class="ticket-perf"><hr></div>
+
+      <div class="ticket-stub" id="ticket-stub">
+        <div class="tear-slider" id="tear-slider">
+          <div class="tear-fill" id="tear-fill"></div>
+          <div class="tear-knob" id="tear-knob">✂</div>
+          <span class="tear-label" id="tear-label">KÉO SANG PHẢI ĐỂ XÉ VÉ →</span>
+        </div>
+        <div class="ticket-links">
+          <a target="_blank" rel="noopener" href="https://maps.google.com/?q=Truong+THPT+Chuyen+Le+Quy+Don+Dien+Bien">📍 BẢN ĐỒ</a>
+          <button id="ics-btn" type="button">🗓 LƯU LỊCH</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="vip-reward-banner" id="vip-reward-banner">
+      <small>✦ CONFIRMED VIP ADMISSION · #12C10-2027</small>
+      <strong>Vé VIP Đã Được Xác Nhận Cho <span id="vip-guest-name">Bạn</span>!</strong>
+      <p>Hẹn bạn 09:00 ngày 10/01/2027 tại sân trường Chuyên Lê Quý Đôn để cùng lên khung hình chính thức.</p>
+    </div>
+  </section>
+
+  <!-- 8. LƯU BÚT -->
+  <section class="block reveal">
+    <div class="block-label">
+      <span>06 / AUDIENCE &amp; RSVP</span>
+      <span>LƯU BÚT &amp; XÁC NHẬN</span>
+    </div>
+
+    <form class="review-form" id="review-form">
+      <div class="rsvp-picker" id="rsvp-picker">
+        <button class="rsvp-opt active" data-rsvp="yes" type="button">✓ SẼ THAM GIA</button>
+        <button class="rsvp-opt" data-rsvp="maybe" type="button">✦ ĐANG SẮP XẾP</button>
+        <button class="rsvp-opt" data-rsvp="no" type="button">✕ KHÔNG THỂ ĐẾN</button>
+      </div>
+      <input type="text" id="rev-name" placeholder="Tên của bạn *" required>
+      <textarea id="rev-text" rows="3" placeholder="Để lại lời nhắn hoặc review cho bộ phim thanh xuân này..."></textarea>
+      <button class="review-submit" type="submit">GỬI XÁC NHẬN &amp; CHUYỂN THƯỚC PHIM</button>
+    </form>
+
+    <div class="review-feed" id="review-feed">
+      <div class="review-card">
+        <div class="review-card-head">
+          <strong>QUANG MINH · ★★★★★</strong>
+          <span class="rsvp-badge yes">✓ SẼ THAM GIA</span>
+        </div>
+        Hẹn 8h30 có mặt tại sân trường, sẵn sàng lên hình cùng Tuấn Anh và 12C10!
+      </div>
+    </div>
+  </section>
+
+  <!-- BILLING BLOCK POSTER -->
+  <footer class="billing-footer">
+    <p class="billing-credits">
+      <b>CHUYÊN LÊ QUÝ ĐÔN PICTURES</b> PRESENTS A <b>12C10</b> PRODUCTION <b>“THE LAST BELL”</b> STARRING <b>VŨ TUẤN ANH</b> AND CLASS OF 2027 · CINEMATOGRAPHY BY <b>YOUTH MEMORIES</b> · FILMED ON LOCATION IN <b>ĐIỆN BIÊN</b> · <b>JANUARY 10, 2027</b>
+    </p>
+    <h3>SEE YOU ON SET.</h3>
+  </footer>
+</main>
+
+<script>
+(function () {
+  const params = new URLSearchParams(window.location.search);
+  const guest = (params.get('khach') || 'Bạn').trim() || 'Bạn';
+  document.getElementById('clap-guest').textContent = guest.toUpperCase();
+  document.getElementById('guest-copy').textContent = guest;
+  document.getElementById('guest-ticket').textContent = guest.toUpperCase();
+  document.getElementById('vip-guest-name').textContent = guest;
+
+  function cinemaStill(label, sub, bg1, bg2, accent) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="${bg1}"/>
+          <stop offset="100%" stop-color="${bg2}"/>
+        </linearGradient>
+      </defs>
+      <rect width="800" height="600" fill="url(#g)"/>
+      <circle cx="400" cy="270" r="150" fill="none" stroke="${accent}" stroke-width="2" opacity="0.65"/>
+      <line x1="210" y1="270" x2="590" y2="270" stroke="${accent}" stroke-width="1" opacity="0.4"/>
+      <line x1="400" y1="100" x2="400" y2="440" stroke="${accent}" stroke-width="1" opacity="0.4"/>
+      <text x="400" y="282" font-family="Impact, sans-serif" font-size="54" letter-spacing="6" fill="#f3ede2" text-anchor="middle">${label}</text>
+      <text x="400" y="515" font-family="monospace" font-size="18" letter-spacing="5" fill="${accent}" text-anchor="middle">${sub}</text>
+    </svg>`;
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+
+  document.getElementById('cover-still-img').src = cinemaStill(
+    'CLASS 12C10',
+    '35MM ARCHIVE • 2024—2027',
+    '#1c1917',
+    '#450a0a',
+    '#f59e0b'
+  );
+
+  // Dập chữ ký kiểu con dấu như CONFIRMED dưới bức thư
+  const signZone = document.getElementById('sign-stamp-zone');
+  function triggerSignatureStamp() {
+    signZone.classList.remove('stamped');
+    void signZone.offsetWidth;
+    signZone.classList.add('stamped');
+    if (typeof playRealisticClapSound === 'function') {
+      try { playRealisticClapSound(); } catch (_) {}
+    }
+  }
+  document.getElementById('replay-stamp-btn').addEventListener('click', triggerSignatureStamp);
+
+  // Dựng cuốn lịch tháng 1/2027 + bút khoanh ngày 10/1
+  const calGrid = document.getElementById('cal-grid');
+  const calCard = document.getElementById('cal-scene-card');
+  const dows = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+  dows.forEach((d) => {
+    const el = document.createElement('div');
+    el.className = 'cal-dow';
+    el.textContent = d;
+    calGrid.appendChild(el);
+  });
+
+  [28, 29, 30, 31].forEach((num) => {
+    const cell = document.createElement('div');
+    cell.className = 'cal-day muted';
+    cell.textContent = num;
+    calGrid.appendChild(cell);
+  });
+
+  for (let day = 1; day <= 31; day++) {
+    const cell = document.createElement('div');
+    cell.className = 'cal-day' + (day === 10 ? ' target-10' : '');
+    cell.textContent = day;
+    if (day === 10) {
+      cell.innerHTML = `<span>${day}</span>
+        <svg class="circle-pen-svg" viewBox="0 0 60 48">
+          <path class="circle-pen-stroke" d="M10,24 C8,10 24,5 38,8 C52,11 55,25 48,36 C40,45 18,44 11,34 C6,27 12,15 25,11"/>
+        </svg>`;
+    }
+    calGrid.appendChild(cell);
+  }
+
+  [1, 2, 3, 4].forEach((num) => {
+    const cell = document.createElement('div');
+    cell.className = 'cal-day muted';
+    cell.textContent = num;
+    calGrid.appendChild(cell);
+  });
+
+  function triggerCircle10() {
+    calCard.classList.remove('circled');
+    void calCard.offsetWidth;
+    calCard.classList.add('circled');
+  }
+  calCard.addEventListener('click', triggerCircle10);
+
+  // Băng thước phim ảnh luôn chạy liên tục
+  const reelFrames = [
+    { code: 'FRAME 01A', title: 'Nắng Sớm Sân Trường', note: 'Ánh nắng đầu ngày chiếu xuyên qua hàng cây trước giờ chụp tập thể.', exif: '35MM · F/2.0 · 1/500S · PORTRA 400', c1: '#18181b', c2: '#7c2d12', acc: '#fbbf24' },
+    { code: 'FRAME 02A', title: 'Trang Vở Cuối Năm', note: 'Những dòng chữ ký, lời chúc viết vội trên bàn học của lớp 12C10.', exif: '50MM · F/1.8 · 1/250S · CINESTILL 800T', c1: '#1e1b4b', c2: '#312e81', acc: '#f3ede2' },
+    { code: 'FRAME 03A', title: 'Tà Áo Dài & Sơ Mi', note: 'Nét thanh lịch, tinh khôi của tuổi 18 dưới mái trường Chuyên Lê Quý Đôn.', exif: '85MM · F/2.2 · 1/400S · KODAK GOLD 200', c1: '#450a0a', c2: '#991b1b', acc: '#fde68a' },
+    { code: 'FRAME 04A', title: 'Cái Ôm Tập Thể', note: 'Khoảnh khắc cười nghiêng ngả khi cả lớp cùng xếp đội hình chuẩn bị bấm máy.', exif: '24MM · F/2.8 · 1/320S · VISION3 500T', c1: '#0f172a', c2: '#334155', acc: '#f59e0b' },
+    { code: 'FRAME 05A', title: 'Khoảnh Khắc Tung Mũ', note: 'Những chiếc mũ cử nhân bay cao gửi gắm ước mơ vào bầu trời 2027.', exif: '35MM · F/2.4 · 1/1000S · EKTACHROME E100', c1: '#111827', c2: '#881337', acc: '#fffbeb' },
+    { code: 'FRAME 06A', title: 'Hẹn Gặp Lại Tương Lai', note: 'Khép lại một cuốn băng thước phim để mở ra hành trình mới rực rỡ hơn.', exif: '50MM · F/1.4 · 1/200S · KODAK 5219', c1: '#1c1917', c2: '#78350f', acc: '#f59e0b' }
+  ];
+
+  const celStrip = document.getElementById('cel-strip');
+  const takeoverGrid = document.getElementById('takeover-grid');
+  const lightbox = document.getElementById('reel-lightbox');
+  let activeFrameIdx = 0;
+
+  const loopedFrames = [...reelFrames, ...reelFrames];
+  loopedFrames.forEach((f, idx) => {
+    const realIdx = idx % reelFrames.length;
+    const item = document.createElement('div');
+    item.className = 'cel-frame';
+    item.innerHTML = `
+      <div class="cel-perfs"></div>
+      <div class="cel-pic">
+        <img src="${cinemaStill(f.code, '35MM REEL', f.c1, f.c2, f.acc)}" alt="${f.title}">
+      </div>
+      <div class="cel-footer">
+        <b>${f.title}</b>
+        <span>#${String(realIdx + 1).padStart(2, '0')}</span>
+      </div>
+      <div class="cel-perfs bottom"></div>`;
+    item.addEventListener('click', () => openLightbox(realIdx));
+    celStrip.appendChild(item);
+  });
+
+  reelFrames.forEach((f, idx) => {
+    const card = document.createElement('div');
+    card.className = 'takeover-frame';
+    card.innerHTML = `
+      <div class="cel-perfs"></div>
+      <img src="${cinemaStill(f.code, '35MM MASTER', f.c1, f.c2, f.acc)}" alt="${f.title}">
+      <div class="takeover-frame-meta">
+        <b>${f.title}</b>
+        <span>${f.code} · #${String(idx + 1).padStart(2, '0')}</span>
+      </div>
+      <div class="cel-perfs bottom"></div>`;
+    card.addEventListener('click', () => openLightbox(idx));
+    takeoverGrid.appendChild(card);
+  });
+
+  function openLightbox(idx) {
+    activeFrameIdx = (idx + reelFrames.length) % reelFrames.length;
+    const f = reelFrames[activeFrameIdx];
+    document.getElementById('lb-code').textContent = `${f.code} · FRAME ${activeFrameIdx + 1}/${reelFrames.length}`;
+    document.getElementById('lb-img').src = cinemaStill(f.code, '35MM MASTER', f.c1, f.c2, f.acc);
+    document.getElementById('lb-title').textContent = f.title;
+    document.getElementById('lb-note').textContent = f.note;
+    document.getElementById('lb-exif').textContent = f.exif;
+    lightbox.classList.add('open');
+  }
+
+  document.getElementById('lb-close').addEventListener('click', () => lightbox.classList.remove('open'));
+  document.getElementById('lb-prev').addEventListener('click', () => openLightbox(activeFrameIdx - 1));
+  document.getElementById('lb-next').addEventListener('click', () => openLightbox(activeFrameIdx + 1));
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) lightbox.classList.remove('open');
+  });
+
+  function stepAutoReel() {
+    if (!lightbox.classList.contains('open')) {
+      const halfWidth = celStrip.scrollWidth / 2;
+      if (halfWidth > 0) {
+        celStrip.scrollLeft += 0.72;
+        if (celStrip.scrollLeft >= halfWidth) {
+          celStrip.scrollLeft -= halfWidth;
+        }
+      }
+    }
+    requestAnimationFrame(stepAutoReel);
+  }
+  requestAnimationFrame(stepAutoReel);
+
+  // 10 tấm ảnh cảnh quay Storyboard
+  const scenes = [
+    { code: 'SCENE 01', time: '09:00 AM', title: 'Đồng Phục & Áo Dài', desc: 'Những khung hình trong trẻo nhất dưới nắng sớm sân trường Chuyên Lê Quý Đôn.', c1: '#18181b', c2: '#3f3f46', acc: '#f3ede2' },
+    { code: 'SCENE 02', time: '09:20 AM', title: 'Hành Lang Lớp 12C10', desc: 'Dãy hành lang quen thuộc nơi lưu giữ những giờ ra chơi và tiếng cười rộn rã.', c1: '#27272a', c2: '#52525b', acc: '#fbbf24' },
+    { code: 'SCENE 03', time: '09:45 AM', title: 'Góc Bàn Học Cuối Cấp', desc: 'Những cuốn vở, chiếc bút và những dòng chữ ký kỷ niệm trên mặt bàn.', c1: '#1c1917', c2: '#57534e', acc: '#f59e0b' },
+    { code: 'SCENE 04', time: '10:05 AM', title: 'Cổng Trường Thanh Xuân', desc: 'Khung hình biểu tượng đánh dấu 3 năm gắn bó dưới mái trường chuyên.', c1: '#291518', c2: '#7f1d1d', acc: '#f3ede2' },
+    { code: 'SCENE 05', time: '10:30 AM', title: 'Cùng Gia Đình & Bạn Bè', desc: 'Khoảnh khắc hội ngộ ấm áp cùng người thân, thầy cô và bạn bè thân thiết.', c1: '#311018', c2: '#9f1239', acc: '#fbbf24' },
+    { code: 'SCENE 06', time: '10:55 AM', title: 'Nhóm Cạ Cứng 35mm', desc: 'Những bức ảnh tự nhiên, phóng khoáng mang đậm cá tính riêng của từng nhóm.', c1: '#1e1b4b', c2: '#3730a3', acc: '#f3ede2' },
+    { code: 'SCENE 07', time: '11:15 AM', title: 'Ánh Nắng Giữa Trưa', desc: 'Đổi góc máy bắt trọn ánh sáng tương phản mạnh kiểu tạp chí điện ảnh.', c1: '#171717', c2: '#404040', acc: '#e11d48' },
+    { code: 'SCENE 08', time: '11:30 AM', title: 'Lễ Phục & Tung Mũ', desc: 'Khoảnh khắc đồng loạt tung mũ cử nhân rực rỡ trên sân khấu chính.', c1: '#0f172a', c2: '#1e293b', acc: '#fbbf24' },
+    { code: 'SCENE 09', time: '12:00 PM', title: 'Chân Dung Đạo Diễn', desc: 'Khung hình chân dung cận cảnh Vũ Tuấn Anh khép lại chương chính của phim.', c1: '#18181b', c2: '#881337', acc: '#f59e0b' },
+    { code: 'SCENE 10', time: '12:30 PM', title: 'After-Credits Party', desc: 'Tiệc nhẹ, trò chuyện và ký tên lưu bút khép lại ngày bấm máy đáng nhớ.', c1: '#1c1917', c2: '#78350f', acc: '#fde68a' }
+  ];
+
+  const strip = document.getElementById('filmstrip');
+  const spTop = document.getElementById('sprocket-top');
+  const spBot = document.getElementById('sprocket-bot');
+
+  scenes.forEach((sc, idx) => {
+    const card = document.createElement('div');
+    card.className = 'scene-frame' + (idx === 0 ? ' selected' : '');
+    card.innerHTML = `
+      <div class="scene-thumb">
+        <img src="${cinemaStill(sc.code, sc.time, sc.c1, sc.c2, sc.acc)}" alt="${sc.title}">
+      </div>
+      <div class="scene-code"><span>${sc.code}</span><span>${sc.time}</span></div>
+      <h4>${sc.title}</h4>`;
+    card.addEventListener('click', () => {
+      document.querySelectorAll('.scene-frame').forEach((el) => el.classList.remove('selected'));
+      card.classList.add('selected');
+      const box = document.getElementById('scene-detail');
+      box.classList.add('swap');
+      setTimeout(() => {
+        document.getElementById('sd-tag').textContent = `SUBTITLE · ${sc.code} (${idx + 1}/10) · ${sc.time}`;
+        document.getElementById('sd-desc').textContent = sc.desc;
+        box.classList.remove('swap');
+      }, 150);
+    });
+    strip.appendChild(card);
+  });
+
+  strip.addEventListener('scroll', () => {
+    const offset = -strip.scrollLeft * 0.6;
+    spTop.style.backgroundPositionX = offset + 'px';
+    spBot.style.backgroundPositionX = offset + 'px';
+  }, { passive: true });
+
+  // Call Sheet
+  const callItemsData = [
+    { time: '08:30', title: 'Tập trung & Makeup', shortSpot: 'Sân trường', detail: 'Điểm danh, chỉnh trang phục và dặm lại lớp makeup trước khi bấm máy cảnh đầu tiên.', loc: 'Sân Chuyên Lê Quý Đôn', note: 'Có mặt sớm 10-15 phút' },
+    { time: '09:00', title: 'Scene 1: Đồng phục & Áo dài', shortSpot: 'Khu lớp học', detail: 'Ghi hình tập thể 12C10 cùng ảnh nhóm nhỏ tại lớp học, hành lang và sân trường.', loc: 'Tầng 2 & Sân trước', note: 'Ánh sáng đẹp nhất ngày' },
+    { time: '10:30', title: 'Scene 2: Chụp cùng khách mời', shortSpot: 'Sân chính', detail: 'Khung giờ dành riêng để chụp ảnh kỷ niệm cùng người thân, thầy cô và khách mời.', loc: 'Khu vườn & Cổng trường', note: 'Ưu tiên khách mời đến lớp' },
+    { time: '11:30', title: 'Scene 3: Lễ phục & Tung mũ', shortSpot: 'Khán đài', detail: 'Khoác lễ phục cử nhân, chụp ảnh lưu niệm cá nhân và thực hiện cảnh tung mũ tập thể.', loc: 'Khán đài chính', note: 'Cảnh cao trào của cuốn phim' },
+    { time: '12:30', title: 'Wrap Party & Lưu bút', shortSpot: 'Tiệc nhẹ', detail: 'Nghỉ giải lao, ăn nhẹ, giao lưu và ký tên lên sổ lưu bút / áo kỷ yếu.', loc: 'Khu vực hậu trường', note: 'Tự do trò chuyện & chụp thêm' }
+  ];
+
+  const callTableEl = document.getElementById('call-table');
+  callItemsData.forEach((item, idx) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'call-item';
+    wrap.innerHTML = `
+      <button class="call-row" type="button" aria-expanded="false">
+        <time>${item.time}</time>
+        <b>${item.title}</b>
+        <span class="call-row-meta">
+          <span>${item.shortSpot}</span>
+          <span class="call-chevron">›</span>
+        </span>
+      </button>
+      <div class="call-detail-panel">
+        <p>${item.detail}</p>
+        <div class="call-detail-grid">
+          <span>📍 ${item.loc}</span>
+          <span>✦ ${item.note}</span>
+        </div>
+      </div>`;
+    const btn = wrap.querySelector('.call-row');
+    btn.addEventListener('click', () => {
+      const isOpen = wrap.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(isOpen));
+    });
+    if (idx === 0) {
+      wrap.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+    }
+    callTableEl.appendChild(wrap);
+  });
+
+  // Web Audio Synth + Tiếng đập Clapperboard
+  let audioCtx = null, soundOn = false, loopTimer = null;
+  const soundBtn = document.getElementById('sound-btn');
+  const soundLabel = document.getElementById('sound-label');
+
+  function ensureAudio() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+  }
+
+  function playBeep(freq, dur, vol = 0.14) {
+    ensureAudio();
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    g.gain.setValueAtTime(vol, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.connect(g);
+    g.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + dur + 0.02);
+  }
+
+  function playRealisticClapSound() {
+    ensureAudio();
+    const now = audioCtx.currentTime;
+
+    const bufferSize = Math.floor(audioCtx.sampleRate * 0.14);
+    const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    const data = noiseBuffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.018));
+    }
+    const noise = audioCtx.createBufferSource();
+    noise.buffer = noiseBuffer;
+
+    const bandpass = audioCtx.createBiquadFilter();
+    bandpass.type = 'bandpass';
+    bandpass.frequency.setValueAtTime(1650, now);
+    bandpass.Q.setValueAtTime(1.4, now);
+
+    const noiseGain = audioCtx.createGain();
+    noiseGain.gain.setValueAtTime(0.95, now);
+    noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+
+    noise.connect(bandpass);
+    bandpass.connect(noiseGain);
+    noiseGain.connect(audioCtx.destination);
+    noise.start(now);
+
+    const bodyOsc = audioCtx.createOscillator();
+    const bodyGain = audioCtx.createGain();
+    bodyOsc.type = 'triangle';
+    bodyOsc.frequency.setValueAtTime(340, now);
+    bodyOsc.frequency.exponentialRampToValueAtTime(68, now + 0.11);
+    bodyGain.gain.setValueAtTime(0.45, now);
+    bodyGain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+    bodyOsc.connect(bodyGain);
+    bodyGain.connect(audioCtx.destination);
+    bodyOsc.start(now);
+    bodyOsc.stop(now + 0.13);
+
+    const echoOsc = audioCtx.createOscillator();
+    const echoGain = audioCtx.createGain();
+    echoOsc.type = 'square';
+    echoOsc.frequency.setValueAtTime(920, now + 0.025);
+    echoOsc.frequency.exponentialRampToValueAtTime(220, now + 0.075);
+    echoGain.gain.setValueAtTime(0.12, now + 0.025);
+    echoGain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+    echoOsc.connect(echoGain);
+    echoGain.connect(audioCtx.destination);
+    echoOsc.start(now + 0.025);
+    echoOsc.stop(now + 0.085);
+  }
+
+  function setSound(enable) {
+    soundOn = enable;
+    soundLabel.textContent = soundOn ? 'SOUND: ON' : 'SOUND: OFF';
+    soundBtn.classList.toggle('active', soundOn);
+    clearInterval(loopTimer);
+    if (!soundOn) return;
+    ensureAudio();
+    const seq = [220.0, 261.63, 329.63, 392.0, 329.63, 293.66];
+    let i = 0;
+    loopTimer = setInterval(() => {
+      if (!soundOn || !audioCtx) return;
+      playBeep(seq[i % seq.length], 1.05, 0.024);
+      i++;
+    }, 760);
+  }
+  soundBtn.addEventListener('click', () => setSound(!soundOn));
+
+  // Mở màn Clapperboard
+  const gate = document.getElementById('clap-gate');
+  const leader = document.getElementById('leader-overlay');
+  const leaderNum = document.getElementById('leader-num');
+  const flash = document.getElementById('shutter-flash');
+  const shell = document.getElementById('cinema-shell');
+  let started = false;
+
+  gate.addEventListener('click', () => {
+    if (started) return;
+    started = true;
+    gate.classList.add('snapping', 'impact');
+    playRealisticClapSound();
+
+    setTimeout(() => {
+      leader.classList.add('active');
+      let count = 3;
+      leaderNum.textContent = count;
+      playBeep(880, 0.16, 0.14);
+
+      const timer = setInterval(() => {
+        count--;
+        if (count >= 1) {
+          leaderNum.textContent = count;
+          leaderNum.style.animation = 'none';
+          void leaderNum.offsetWidth;
+          leaderNum.style.animation = '';
+          playBeep(880, 0.16, 0.14);
+        } else {
+          clearInterval(timer);
+          playBeep(1174.66, 0.24, 0.16);
+          flash.classList.add('flash');
+          gate.classList.add('cut');
+          shell.classList.add('ready', 'shake');
+          setSound(true);
+          burstCinemaSparks(window.innerWidth / 2, window.innerHeight * 0.4, 48);
+        }
+      }, 820);
+    }, 340);
+  });
+
+  // Nghiêng 3D ảnh bìa + Glare
+  const tiltStage = document.getElementById('tilt-stage');
+  const mainStill = document.getElementById('main-still');
+  const glare = document.getElementById('still-glare');
+
+  tiltStage.addEventListener('pointermove', (e) => {
+    const r = mainStill.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width;
+    const py = (e.clientY - r.top) / r.height;
+    const rx = (0.5 - py) * 14;
+    const ry = (px - 0.5) * 14;
+    mainStill.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+    glare.style.opacity = '1';
+    glare.style.background = `radial-gradient(circle at ${px * 100}% ${py * 100}%, rgba(255,255,255,0.28), transparent 62%)`;
+  });
+  tiltStage.addEventListener('pointerleave', () => {
+    mainStill.style.transform = 'rotateX(0deg) rotateY(0deg)';
+    glare.style.opacity = '0';
+  });
+
+  // Timecode 24fps
+  let frameCount = 0;
+  setInterval(() => {
+    frameCount = (frameCount + 1) % 24;
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    const ss = String(now.getSeconds()).padStart(2, '0');
+    const ff = String(frameCount).padStart(2, '0');
+    document.getElementById('live-tc').textContent = `${hh}:${mm}:${ss}:${ff}`;
+  }, 42);
+
+  // Đếm ngược
+  const premiere = new Date('2027-01-10T09:00:00+07:00').getTime();
+  function updateCountdown() {
+    const diff = Math.max(0, premiere - Date.now());
+    document.getElementById('d-num').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+    document.getElementById('h-num').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+    document.getElementById('m-num').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+    document.getElementById('s-num').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // Xé vé -> Con dấu CONFIRMED cỡ lớn dập xuống
+  const ticketEl = document.getElementById('cinema-ticket');
+  const slider = document.getElementById('tear-slider');
+  const knob = document.getElementById('tear-knob');
+  const fill = document.getElementById('tear-fill');
+  const label = document.getElementById('tear-label');
+  const stub = document.getElementById('ticket-stub');
+  const vipBanner = document.getElementById('vip-reward-banner');
+  let dragging = false, startX = 0, torn = false;
+
+  function confirmTear() {
+    if (torn) return;
+    torn = true;
+    slider.classList.add('done');
+    stub.classList.add('torn');
+    ticketEl.classList.add('teared');
+    vipBanner.classList.add('show');
+    shell.classList.remove('shake');
+    void shell.offsetWidth;
+    shell.classList.add('shake');
+    label.textContent = '★ CONFIRMED · ĐÃ MỞ KHÓA THẺ VIP';
+    playRealisticClapSound();
+    playBeep(660, 0.16, 0.11);
+    const rect = slider.getBoundingClientRect();
+    burstCinemaSparks(rect.left + rect.width / 2, rect.top, 75);
+  }
+
+  knob.addEventListener('pointerdown', (e) => {
+    if (torn) return;
+    dragging = true;
+    startX = e.clientX;
+    knob.setPointerCapture(e.pointerId);
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!dragging || torn) return;
+    const maxMove = slider.offsetWidth - 46;
+    const dx = Math.max(0, Math.min(maxMove, e.clientX - startX));
+    knob.style.transform = `translateX(${dx}px)`;
+    fill.style.width = ((dx + 38) / slider.offsetWidth * 100) + '%';
+    if (dx >= maxMove * 0.82) {
+      dragging = false;
+      confirmTear();
+    }
+  });
+  window.addEventListener('pointerup', () => {
+    if (!dragging) return;
+    dragging = false;
+    if (!torn) {
+      knob.style.transform = 'translateX(0px)';
+      fill.style.width = '0%';
+    }
+  });
+  slider.addEventListener('click', () => { if (!dragging) confirmTear(); });
+
+  // Lưu lịch .ics
+  document.getElementById('ics-btn').addEventListener('click', () => {
+    const ics = [
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'BEGIN:VEVENT',
+      'DTSTART:20270110T020000Z', 'DTEND:20270110T060000Z',
+      'SUMMARY:The Last Bell - Chụp Ảnh Kỷ Yếu 12C10',
+      'LOCATION:Trường THPT Chuyên Lê Quý Đôn, Điện Biên',
+      'END:VEVENT', 'END:VCALENDAR'
+    ].join('\r\n');
+    const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'TheLastBell_12C10.ics';
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  // Lưu bút có xác nhận tham gia + gửi xong chuyển toàn bộ sang thước phim ảnh
+  let selectedRsvp = 'yes';
+  const rsvpMeta = {
+    yes: { label: '✓ SẼ THAM GIA', defaultMsg: 'Hẹn gặp 12C10 tại buổi chụp kỷ yếu nhé!' },
+    maybe: { label: '✦ ĐANG SẮP XẾP', defaultMsg: 'Mình đang thu xếp lịch để ghé qua chụp cùng mọi người!' },
+    no: { label: '✕ KHÔNG THỂ ĐẾN', defaultMsg: 'Tiếc quá hôm đó mình bận mất rồi, chúc 12C10 có bộ ảnh thật đẹp!' }
+  };
+
+  document.querySelectorAll('.rsvp-opt').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.rsvp-opt').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedRsvp = btn.dataset.rsvp;
+    });
+  });
+
+  document.getElementById('review-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('rev-name').value.trim();
+    const meta = rsvpMeta[selectedRsvp] || rsvpMeta.yes;
+    const text = document.getElementById('rev-text').value.trim() || meta.defaultMsg;
+
+    const box = document.createElement('div');
+    box.className = 'review-card';
+    box.innerHTML = `
+      <div class="review-card-head">
+        <strong>${escapeHtml(name.toUpperCase())} · ★★★★★</strong>
+        <span class="rsvp-badge ${selectedRsvp}">${meta.label}</span>
+      </div>
+      ${escapeHtml(text)}`;
+    document.getElementById('review-feed').prepend(box);
+
+    document.getElementById('takeover-rsvp-detail').textContent =
+      `${name.toUpperCase()} (${meta.label}): “${text}”`;
+
+    burstCinemaSparks(window.innerWidth / 2, window.innerHeight * 0.72, 46);
+    try { playRealisticClapSound(); } catch (_) {}
+
+    setTimeout(() => {
+      flash.classList.remove('flash');
+      void flash.offsetWidth;
+      flash.classList.add('flash');
+      shell.classList.add('reel-mode');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }, 360);
+
+    e.target.reset();
+  });
+
+  document.getElementById('back-to-poster-btn').addEventListener('click', () => {
+    shell.classList.remove('reel-mode');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  // =========================================================================
+  // CANVAS HỆ MẶT TRỜI QUỸ ĐẠO ĐIỆN ẢNH TRONG KHUNG + HẠT BỤI / TIA SÁNG
+  // =========================================================================
+  const canvas = document.getElementById('cinema-canvas');
+  const ctx = canvas.getContext('2d');
+  const solarSys = document.getElementById('solar-reel-system');
+  let motes = [];
+  let pointerOffset = { x: 0, y: 0 };
+
+  function resizeCanvas() {
+    canvas.width = canvas.offsetWidth || 440;
+    canvas.height = window.innerHeight;
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  window.addEventListener('pointermove', (e) => {
+    pointerOffset.x = (e.clientX / window.innerWidth - 0.5) * 24;
+    pointerOffset.y = (e.clientY / window.innerHeight - 0.5) * 16;
+    if (solarSys) {
+      const sy = 48 + (window.scrollY / Math.max(1, document.body.scrollHeight)) * 12;
+      solarSys.style.top = `${sy}%`;
+      solarSys.style.transform = `translate(calc(-50% + ${pointerOffset.x * 0.6}px), calc(-50% + ${pointerOffset.y * 0.6}px)) rotateX(18deg) rotateZ(-8deg)`;
+    }
+  }, { passive: true });
+
+  for (let i = 0; i < 34; i++) {
+    motes.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: 0.9 + Math.random() * 1.8,
+      vx: (Math.random() - 0.5) * 0.3,
+      vy: -0.18 - Math.random() * 0.36,
+      color: i % 3 === 0 ? '#f59e0b' : '#f3ede2',
+      spark: false
+    });
+  }
+
+  function burstCinemaSparks(cx, cy, count) {
+    const rect = canvas.getBoundingClientRect();
+    const ox = cx - rect.left;
+    for (let i = 0; i < count; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const spd = 2.5 + Math.random() * 7.2;
+      motes.push({
+        x: ox,
+        y: cy,
+        r: 2 + Math.random() * 2.8,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 2.8,
+        color: ['#e11d48', '#fbbf24', '#f3ede2'][i % 3],
+        spark: true,
+        life: 70 + Math.random() * 35
+      });
+    }
+  }
+
+  let tick = 0;
+  function drawSolarAndMotes() {
+    tick += 0.016;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Vẽ quỹ đạo tinh tú điện ảnh nhẹ nhàng ngay sau nội dung trong khung
+    const sunX = canvas.width * 0.5 + pointerOffset.x * 0.25;
+    const sunY = canvas.height * 0.45 + pointerOffset.y * 0.25;
+
+    ctx.save();
+    ctx.translate(sunX, sunY);
+    ctx.scale(1, 0.72); // Làm dẹt quỹ đạo tạo góc nhìn 3D điện ảnh
+
+    const radii = [85, 145, 205];
+    radii.forEach((rad, idx) => {
+      ctx.save();
+      ctx.rotate(tick * (idx % 2 === 0 ? 0.14 : -0.1) + idx);
+      ctx.strokeStyle = idx === 1 ? 'rgba(225, 29, 72, 0.14)' : 'rgba(245, 158, 11, 0.12)';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 9]);
+      ctx.beginPath();
+      ctx.arc(0, 0, rad, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // "Hành tinh" nhỏ chạy dọc quỹ đạo
+      const pAngle = tick * (0.55 - idx * 0.12) + idx * 2.1;
+      const px = Math.cos(pAngle) * rad;
+      const py = Math.sin(pAngle) * rad;
+      ctx.fillStyle = idx === 1 ? '#e11d48' : '#fbbf24';
+      ctx.beginPath();
+      ctx.arc(px, py, 3.2 - idx * 0.4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    });
+    ctx.restore();
+
+    // Hạt bụi & pháo tia sáng
+    motes = motes.filter((m) => !m.spark || m.life > 0);
+    motes.forEach((m) => {
+      m.x += m.vx;
+      m.y += m.vy;
+      if (m.spark) {
+        m.vy += 0.16;
+        m.life--;
+      } else {
+        if (m.y < -5) m.y = canvas.height + 5;
+        if (m.x > canvas.width) m.x = 0;
+        if (m.x < 0) m.x = canvas.width;
+      }
+      ctx.globalAlpha = m.spark ? Math.min(1, m.life / 25) : 0.45;
+      ctx.fillStyle = m.color;
+      ctx.beginPath();
+      ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+
+    requestAnimationFrame(drawSolarAndMotes);
+  }
+  drawSolarAndMotes();
+
+  // Thanh tiến trình cuộn & Scroll Reveal
+  const pBar = document.getElementById('progress-bar');
+  window.addEventListener('scroll', () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    pBar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+    if (solarSys) {
+      const sy = 48 + (window.scrollY / Math.max(1, max)) * 14;
+      solarSys.style.top = `${sy}%`;
+    }
+  }, { passive: true });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        if (entry.target.contains(signZone) && !signZone.dataset.stamped) {
+          signZone.dataset.stamped = '1';
+          setTimeout(triggerSignatureStamp, 180);
+        }
+        if (entry.target.id === 'calendar-scene-block' && !calCard.dataset.circled) {
+          calCard.dataset.circled = '1';
+          setTimeout(triggerCircle10, 180);
+        }
+      }
+    });
+  }, { threshold: 0.14 });
+  document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+})();
+</script>
+</body>
+</html>

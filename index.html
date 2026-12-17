@@ -1143,7 +1143,6 @@ body {
   overflow-x: auto;
   padding: 6px 18px;
   scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
 }
 .cel-strip-scroll::-webkit-scrollbar { display: none; }
 
@@ -2519,7 +2518,7 @@ body {
   }
   calCard.addEventListener('click', triggerCircle10);
 
-  // Băng thước phim ảnh luôn chạy liên tục (đã tối ưu chống giật & hỗ trợ tạm dừng khi tương tác)
+  // Băng thước phim ảnh luôn chạy liên tục
   const reelFrames = [
     { code: 'FRAME 01A', title: 'Nắng Sớm Sân Trường', note: 'Ánh nắng đầu ngày chiếu xuyên qua hàng cây trước giờ chụp tập thể.', exif: '35MM · F/2.0 · 1/500S · PORTRA 400', c1: '#18181b', c2: '#7c2d12', acc: '#fbbf24' },
     { code: 'FRAME 02A', title: 'Trang Vở Cuối Năm', note: 'Những dòng chữ ký, lời chúc viết vội trên bàn học của lớp 12C10.', exif: '50MM · F/1.8 · 1/250S · CINESTILL 800T', c1: '#1e1b4b', c2: '#312e81', acc: '#f3ede2' },
@@ -2586,54 +2585,18 @@ body {
     if (e.target === lightbox) lightbox.classList.remove('open');
   });
 
-  let exactScroll = 0;
-  let initializedScroll = false;
-  let isUserInteractingReel = false;
-  let resumeReelTimer = null;
-
-  function pauseReelTemporarily() {
-    isUserInteractingReel = true;
-    clearTimeout(resumeReelTimer);
-    resumeReelTimer = setTimeout(() => {
-      exactScroll = celStrip.scrollLeft;
-      isUserInteractingReel = false;
-    }, 900);
-  }
-
-  celStrip.addEventListener('pointerenter', () => {
-    isUserInteractingReel = true;
-    clearTimeout(resumeReelTimer);
-  });
-  celStrip.addEventListener('pointerleave', () => {
-    exactScroll = celStrip.scrollLeft;
-    isUserInteractingReel = false;
-  });
-  celStrip.addEventListener('touchstart', pauseReelTemporarily, { passive: true });
-  celStrip.addEventListener('wheel', pauseReelTemporarily, { passive: true });
-
   function stepAutoReel() {
-    if (!lightbox.classList.contains('open') && !isUserInteractingReel) {
+    if (!lightbox.classList.contains('open')) {
       const halfWidth = celStrip.scrollWidth / 2;
       if (halfWidth > 0) {
-        if (!initializedScroll) {
-          exactScroll = celStrip.scrollLeft || 0;
-          initializedScroll = true;
+        celStrip.scrollLeft += 0.72;
+        if (celStrip.scrollLeft >= halfWidth) {
+          celStrip.scrollLeft -= halfWidth;
         }
-        exactScroll += 0.85;
-        if (exactScroll >= halfWidth) {
-          exactScroll -= halfWidth;
-        }
-        celStrip.scrollLeft = exactScroll;
       }
     }
     requestAnimationFrame(stepAutoReel);
   }
-
-  window.addEventListener('load', () => {
-    exactScroll = celStrip.scrollLeft || 0;
-    initializedScroll = true;
-  });
-
   requestAnimationFrame(stepAutoReel);
 
   // 10 tấm ảnh cảnh quay Storyboard
@@ -3180,4 +3143,3 @@ body {
 </script>
 </body>
 </html>
-```[cite: 1]

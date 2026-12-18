@@ -1315,27 +1315,42 @@ body {
   document.getElementById('lb-next').addEventListener('click', () => openLightbox(activeLightboxList, activeFrameIdx + 1));
   lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('open'); });
 
-  requestAnimationFrame(() => {
-    if (strip03) {
-      const half03 = strip03.scrollWidth / 2;
-      if (half03 > 0) strip03.scrollLeft = half03;
-    }
-  });
+  let pos02 = 0;
+  let pos03 = 0;
+  let pos03Inited = false;
+
+  // Khi người dùng tự vuốt tay thì đồng bộ lại biến vị trí
+  if (strip02) {
+    strip02.addEventListener('scroll', () => {
+      if (Math.abs(strip02.scrollLeft - pos02) > 4) pos02 = strip02.scrollLeft;
+    }, { passive: true });
+  }
+  if (strip03) {
+    strip03.addEventListener('scroll', () => {
+      if (pos03Inited && Math.abs(strip03.scrollLeft - pos03) > 4) pos03 = strip03.scrollLeft;
+    }, { passive: true });
+  }
 
   function stepDualReels() {
     if (!lightbox.classList.contains('open')) {
       if (strip02) {
         const half02 = strip02.scrollWidth / 2;
         if (half02 > 0) {
-          strip02.scrollLeft += 0.72;
-          if (strip02.scrollLeft >= half02) strip02.scrollLeft -= half02;
+          pos02 += 0.72;
+          if (pos02 >= half02) pos02 -= half02;
+          strip02.scrollLeft = pos02;
         }
       }
       if (strip03) {
         const half03 = strip03.scrollWidth / 2;
         if (half03 > 0) {
-          strip03.scrollLeft -= 0.72;
-          if (strip03.scrollLeft <= 1) strip03.scrollLeft += half03;
+          if (!pos03Inited) {
+            pos03 = half03;
+            pos03Inited = true;
+          }
+          pos03 -= 0.72;
+          if (pos03 <= 1) pos03 += half03;
+          strip03.scrollLeft = pos03;
         }
       }
     }

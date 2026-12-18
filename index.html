@@ -729,6 +729,19 @@ body {
 
 .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.16, 1, 0.3, 1); }
 .reveal.in-view { opacity: 1; transform: translateY(0); }
+
+/* Chế độ thước phim sạch: không chú thích dưới ảnh, chạy ngược chiều */
+.cel-footer { display: none !important; }
+.scene-code, .scene-frame h4 { display: none !important; }
+.scene-frame { padding: 4px; background: #101015; }
+.filmstrip-scroll { gap: 10px; }
+.scene-frame { flex: 0 0 162px; }
+.scene-thumb { aspect-ratio: 4 / 3; }
+
+.reel-lightbox.clean-only .lb-info { display: none !important; }
+.reel-lightbox.clean-only .lb-frame-box { padding: 4px; border-width: 1.5px; }
+.reel-lightbox.clean-only .lb-frame-box img { max-height: 70vh; width: 100%; object-fit: contain; background: #050507; }
+
 </style>
 </head>
 <body>
@@ -826,7 +839,7 @@ body {
 </div>
 
 <!-- LIGHTBOX -->
-<div class="reel-lightbox" id="reel-lightbox" role="dialog" aria-modal="true">
+<div class="reel-lightbox clean-only" id="reel-lightbox" role="dialog" aria-modal="true">
   <div class="lb-top">
     <span id="lb-code">FRAME #01 · 35MM</span>
     <button class="lb-close" id="lb-close" type="button">✕ ĐÓNG</button>
@@ -1228,55 +1241,46 @@ body {
   }
   calCard.addEventListener('click', triggerCircle10);
 
-  // Băng thước phim ảnh: anh1.jpg -> anh10.jpg
-  const reelFrames = [
-    { img: 'anh1.jpg', code: 'FRAME 01A', title: 'Nắng Sớm Sân Trường', note: 'Ánh nắng đầu ngày chiếu xuyên qua hàng cây trước giờ chụp tập thể.', exif: '35MM · F/2.0 · 1/500S · PORTRA 400' },
-    { img: 'anh2.jpg', code: 'FRAME 02A', title: 'Trang Vở Cuối Năm', note: 'Những dòng chữ ký, lời chúc viết vội trên bàn học của lớp 12C10.', exif: '50MM · F/1.8 · 1/250S · CINESTILL 800T' },
-    { img: 'anh3.jpg', code: 'FRAME 03A', title: 'Tà Áo Dài & Sơ Mi', note: 'Nét thanh lịch, tinh khôi của tuổi 18 dưới mái trường Chuyên Lê Quý Đôn.', exif: '85MM · F/2.2 · 1/400S · KODAK GOLD 200' },
-    { img: 'anh4.jpg', code: 'FRAME 04A', title: 'Cái Ôm Tập Thể', note: 'Khoảnh khắc cười nghiêng ngả khi cả lớp cùng xếp đội hình chuẩn bị bấm máy.', exif: '24MM · F/2.8 · 1/320S · VISION3 500T' },
-    { img: 'anh5.jpg', code: 'FRAME 05A', title: 'Khoảnh Khắc Tung Mũ', note: 'Những chiếc mũ cử nhân bay cao gửi gắm ước mơ vào bầu trời 2027.', exif: '35MM · F/2.4 · 1/1000S · EKTACHROME E100' },
-    { img: 'anh6.jpg', code: 'FRAME 06A', title: 'Hành Lang Đầy Nắng', note: 'Góc hành lang quen thuộc lưu giữ tiếng cười và những buổi ra chơi ồn ã.', exif: '50MM · F/1.8 · 1/320S · KODAK 5219' },
-    { img: 'anh7.jpg', code: 'FRAME 07A', title: 'Tiếng Trống Cuối Cùng', note: 'Khoảnh khắc lắng đọng khi cả lớp cùng nhìn lại chặng đường ba năm.', exif: '35MM · F/2.0 · 1/250S · PORTRA 800' },
-    { img: 'anh8.jpg', code: 'FRAME 08A', title: 'Góc Sân Kỷ Niệm', note: 'Nơi cả lớp thường tụ tập trò chuyện, chụp ảnh trước mỗi giờ học.', exif: '28MM · F/2.8 · 1/400S · KODAK GOLD 200' },
-    { img: 'anh9.jpg', code: 'FRAME 09A', title: 'Nụ Cười Tuổi 18', note: 'Những nụ cười rạng rỡ nhất được giữ trọn trong khung hình 35mm.', exif: '85MM · F/1.8 · 1/500S · VISION3 250D' },
-    { img: 'anh10.jpg', code: 'FRAME 10A', title: 'Hẹn Gặp Lại Tương Lai', note: 'Khép lại một cuốn băng thước phim để mở ra hành trình mới rực rỡ hơn.', exif: '50MM · F/1.4 · 1/200S · KODAK 5219' }
-  ];
+  // Băng thước phim ảnh (Phần 02): 10 ảnh, chạy xuôi, không chú thích
+  const reelFrames = Array.from({ length: 10 }, (_, i) => ({
+    img: `anh${i + 1}.jpg`,
+    code: `REEL 02 · FRAME ${String(i + 1).padStart(2, '0')}`
+  }));
 
   const celStrip = document.getElementById('cel-strip');
   const takeoverGrid = document.getElementById('takeover-grid');
   const lightbox = document.getElementById('reel-lightbox');
+  let activeLightboxList = reelFrames;
   let activeFrameIdx = 0;
 
   [...reelFrames, ...reelFrames].forEach((f, idx) => {
     const realIdx = idx % reelFrames.length;
     const item = document.createElement('div');
     item.className = 'cel-frame';
-    item.innerHTML = `<div class="cel-perfs"></div><div class="cel-pic"><img src="${f.img}" alt="${f.title}"></div><div class="cel-footer"><b>${f.title}</b><span>#${String(realIdx + 1).padStart(2, '0')}</span></div><div class="cel-perfs bottom"></div>`;
-    item.addEventListener('click', () => openLightbox(realIdx));
+    item.innerHTML = `<div class="cel-perfs"></div><div class="cel-pic"><img src="${f.img}" alt="${f.code}"></div><div class="cel-perfs bottom"></div>`;
+    item.addEventListener('click', () => openLightbox(reelFrames, realIdx));
     celStrip.appendChild(item);
   });
 
   reelFrames.forEach((f, idx) => {
     const card = document.createElement('div');
     card.className = 'takeover-frame';
-    card.innerHTML = `<div class="cel-perfs"></div><img src="${f.img}" alt="${f.title}"><div class="takeover-frame-meta"><b>${f.title}</b><span>${f.code} · #${String(idx + 1).padStart(2, '0')}</span></div><div class="cel-perfs bottom"></div>`;
-    card.addEventListener('click', () => openLightbox(idx));
+    card.innerHTML = `<div class="cel-perfs"></div><img src="${f.img}" alt="${f.code}"><div class="cel-perfs bottom"></div>`;
+    card.addEventListener('click', () => openLightbox(reelFrames, idx));
     takeoverGrid.appendChild(card);
   });
 
-  function openLightbox(idx) {
-    activeFrameIdx = (idx + reelFrames.length) % reelFrames.length;
-    const f = reelFrames[activeFrameIdx];
-    document.getElementById('lb-code').textContent = `${f.code} · FRAME ${activeFrameIdx + 1}/${reelFrames.length}`;
+  function openLightbox(list, idx) {
+    activeLightboxList = list && list.length ? list : reelFrames;
+    activeFrameIdx = (idx + activeLightboxList.length) % activeLightboxList.length;
+    const f = activeLightboxList[activeFrameIdx];
+    document.getElementById('lb-code').textContent = `${f.code} · ${activeFrameIdx + 1}/${activeLightboxList.length}`;
     document.getElementById('lb-img').src = f.img;
-    document.getElementById('lb-title').textContent = f.title;
-    document.getElementById('lb-note').textContent = f.note;
-    document.getElementById('lb-exif').textContent = f.exif;
     lightbox.classList.add('open');
   }
   document.getElementById('lb-close').addEventListener('click', () => lightbox.classList.remove('open'));
-  document.getElementById('lb-prev').addEventListener('click', () => openLightbox(activeFrameIdx - 1));
-  document.getElementById('lb-next').addEventListener('click', () => openLightbox(activeFrameIdx + 1));
+  document.getElementById('lb-prev').addEventListener('click', () => openLightbox(activeLightboxList, activeFrameIdx - 1));
+  document.getElementById('lb-next').addEventListener('click', () => openLightbox(activeLightboxList, activeFrameIdx + 1));
   lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('open'); });
 
   function stepAutoReel() {
@@ -1291,62 +1295,46 @@ body {
   }
   requestAnimationFrame(stepAutoReel);
 
-  // Storyboard 5 cảnh: anh1.jpg -> anh5.jpg
-  const scenes = [
-    { img: 'anh1.jpg', code: 'SCENE 01', time: '08:00 AM', title: 'Đồng Phục & Áo Dài' },
-    { img: 'anh2.jpg', code: 'SCENE 02', time: '08:15 AM', title: 'Hành Lang Lớp 12C10' },
-    { img: 'anh3.jpg', code: 'SCENE 03', time: '08:30 AM', title: 'Cùng Gia Đình & Bạn Bè' },
-    { img: 'anh4.jpg', code: 'SCENE 04', time: '08:45 AM', title: 'Lễ Phục & Tung Mũ' },
-    { img: 'anh5.jpg', code: 'SCENE 05', time: '09:00 AM', title: 'After-Credits Party' },
-    { img: 'anh6.jpg', code: 'SCENE 06', time: '09:15 AM', title: 'Nắng Sớm Cổng Trường' },
-    { img: 'anh7.jpg', code: 'SCENE 07', time: '09:30 AM', title: 'Bảng Đen Kỷ Niệm' },
-    { img: 'anh8.jpg', code: 'SCENE 08', time: '09:45 AM', title: 'Góc Cửa Sổ H304' },
-    { img: 'anh9.jpg', code: 'SCENE 09', time: '10:00 AM', title: 'Tập Thể 12C10' },
-    { img: 'anh10.jpg', code: 'SCENE 10', time: '10:15 AM', title: 'Chữ Ký Áo Trắng' },
-    { img: 'anh11.jpg', code: 'SCENE 11', time: '10:30 AM', title: 'Sân Cờ Đầu Ngày' },
-    { img: 'anh12.jpg', code: 'SCENE 12', time: '10:45 AM', title: 'Hàng Cây Chuyên Lý' },
-    { img: 'anh13.jpg', code: 'SCENE 13', time: '11:00 AM', title: 'Cầu Thang Thanh Xuân' },
-    { img: 'anh14.jpg', code: 'SCENE 14', time: '11:15 AM', title: 'Tủ Đồ Cá Nhân' },
-    { img: 'anh15.jpg', code: 'SCENE 15', time: '11:30 AM', title: 'Khoảnh Khắc Cười Tươi' },
-    { img: 'anh16.jpg', code: 'SCENE 16', time: '11:45 AM', title: 'Đội Hình Chữ V' },
-    { img: 'anh17.jpg', code: 'SCENE 17', time: '12:00 PM', title: 'Ánh Nắng Xuyên Lá' },
-    { img: 'anh18.jpg', code: 'SCENE 18', time: '12:15 PM', title: 'Thư Viện Cuối Năm' },
-    { img: 'anh19.jpg', code: 'SCENE 19', time: '12:30 PM', title: 'Bộ Ảnh Nhóm Nhỏ' },
-    { img: 'anh20.jpg', code: 'SCENE 20', time: '12:45 PM', title: 'Cái Ôm Tạm Biệt' },
-    { img: 'anh21.jpg', code: 'SCENE 21', time: '01:00 PM', title: 'Thầy Cô & 12C10' },
-    { img: 'anh22.jpg', code: 'SCENE 22', time: '01:15 PM', title: 'Góc Sân Sau Giờ' },
-    { img: 'anh23.jpg', code: 'SCENE 23', time: '01:30 PM', title: 'Nụ Cười Rạng Rỡ' },
-    { img: 'anh24.jpg', code: 'SCENE 24', time: '01:45 PM', title: 'Khung Hình 35mm' },
-    { img: 'anh25.jpg', code: 'SCENE 25', time: '02:00 PM', title: 'Bức Tường Lưu Bút' },
-    { img: 'anh26.jpg', code: 'SCENE 26', time: '02:15 PM', title: 'Nắng Chiều Sân Trường' },
-    { img: 'anh27.jpg', code: 'SCENE 27', time: '02:30 PM', title: 'Tà Áo Dài Bay Gió' },
-    { img: 'anh28.jpg', code: 'SCENE 28', time: '02:45 PM', title: 'Vest & Sơ Mi Bảnh Bao' },
-    { img: 'anh29.jpg', code: 'SCENE 29', time: '03:00 PM', title: 'Khoảnh Khắc Tung Hoa' },
-    { img: 'anh30.jpg', code: 'SCENE 30', time: '03:15 PM', title: 'Dấu Chân Tuổi 18' },
-    { img: 'anh31.jpg', code: 'SCENE 31', time: '03:30 PM', title: 'Lên Xe Tới Him Lam' },
-    { img: 'anh32.jpg', code: 'SCENE 32', time: '03:45 PM', title: 'Check-in Resort' },
-    { img: 'anh33.jpg', code: 'SCENE 33', time: '04:00 PM', title: 'Đội Hình Bậc Thang' },
-    { img: 'anh34.jpg', code: 'SCENE 34', time: '04:15 PM', title: 'Ánh Đèn Hoàng Hôn' },
-    { img: 'anh35.jpg', code: 'SCENE 35', time: '04:30 PM', title: 'Trò Chơi Tập Thể' },
-    { img: 'anh36.jpg', code: 'SCENE 36', time: '04:45 PM', title: 'Bàn Tiệc Thanh Xuân' },
-    { img: 'anh37.jpg', code: 'SCENE 37', time: '05:00 PM', title: 'Lời Cảm Ơn Cuối' },
-    { img: 'anh38.jpg', code: 'SCENE 38', time: '05:15 PM', title: 'Vòng Tay Gắn Kết' },
-    { img: 'anh39.jpg', code: 'SCENE 39', time: '05:30 PM', title: 'Tiếng Trống Khép Lại' },
-    { img: 'anh40.jpg', code: 'SCENE 40', time: '05:45 PM', title: 'Hẹn Gặp Lại 2027' }
-  ];
+  // Storyboard (Phần 03): 40 ảnh, chạy ngược chiều, không chú thích, bấm để phóng to
+  const scenes = Array.from({ length: 40 }, (_, i) => ({
+    img: `anh${i + 1}.jpg`,
+    code: `REEL 03 · SCENE ${String(i + 1).padStart(2, '0')}`
+  }));
   const strip = document.getElementById('filmstrip');
   const spTop = document.getElementById('sprocket-top');
   const spBot = document.getElementById('sprocket-bot');
-  scenes.forEach((sc, idx) => {
+
+  [...scenes, ...scenes].forEach((sc, idx) => {
+    const realIdx = idx % scenes.length;
     const card = document.createElement('div');
     card.className = 'scene-frame' + (idx === 0 ? ' selected' : '');
-    card.innerHTML = `<div class="scene-thumb"><img src="${sc.img}" alt="${sc.title}"></div><div class="scene-code"><span>${sc.code}</span><span>${sc.time}</span></div><h4>${sc.title}</h4>`;
+    card.innerHTML = `<div class="scene-thumb"><img src="${sc.img}" alt="${sc.code}"></div>`;
     card.addEventListener('click', () => {
       document.querySelectorAll('.scene-frame').forEach((el) => el.classList.remove('selected'));
       card.classList.add('selected');
+      openLightbox(scenes, realIdx);
     });
     strip.appendChild(card);
   });
+
+  // Khởi tạo ở nửa sau để cuộn ngược chiều (giảm scrollLeft) liên tục
+  requestAnimationFrame(() => {
+    const halfW = strip.scrollWidth / 2;
+    if (halfW > 0) strip.scrollLeft = halfW;
+  });
+
+  function stepReverseFilmstrip() {
+    if (!lightbox.classList.contains('open')) {
+      const halfW = strip.scrollWidth / 2;
+      if (halfW > 0) {
+        strip.scrollLeft -= 0.72;
+        if (strip.scrollLeft <= 1) strip.scrollLeft += halfW;
+      }
+    }
+    requestAnimationFrame(stepReverseFilmstrip);
+  }
+  requestAnimationFrame(stepReverseFilmstrip);
+
   strip.addEventListener('scroll', () => {
     const offset = -strip.scrollLeft * 0.6;
     spTop.style.backgroundPositionX = offset + 'px';

@@ -705,10 +705,9 @@ body {
 .ticket-links a:hover, .ticket-links button:hover { background: #0d0d10; color: var(--paper); }
 
 /* ===== LƯU BÚT ===== */
-.rsvp-picker { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 10px; }
+.rsvp-picker { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-bottom: 10px; }
 .rsvp-opt { padding: 9px 6px; background: var(--surface); border: 1px solid rgba(243, 237, 226, 0.22); color: var(--paper-dim); font-family: var(--mono); font-size: 9.5px; font-weight: 700; letter-spacing: 0.05em; text-align: center; cursor: pointer; transition: all 0.2s ease; }
 .rsvp-opt.active[data-rsvp="yes"] { background: rgba(16, 185, 129, 0.16); border-color: var(--emerald); color: #6ee7b7; }
-.rsvp-opt.active[data-rsvp="maybe"] { background: rgba(245, 158, 11, 0.16); border-color: var(--amber); color: var(--gold); }
 .rsvp-opt.active[data-rsvp="no"] { background: rgba(225, 29, 72, 0.16); border-color: var(--crimson); color: #fda4af; }
 .review-form input, .review-form textarea { width: 100%; background: var(--surface); border: 1px solid rgba(243, 237, 226, 0.25); color: #fff; padding: 12px; margin-bottom: 10px; font-family: inherit; font-size: 14px; outline: none; transition: border-color 0.25s; }
 .review-form input:focus, .review-form textarea:focus { border-color: var(--crimson); }
@@ -721,7 +720,6 @@ body {
 .review-card strong { font-family: var(--mono); font-size: 11px; color: #fff; }
 .rsvp-badge { font-family: var(--mono); font-size: 9px; font-weight: 700; padding: 2px 7px; border-radius: 2px; text-transform: uppercase; }
 .rsvp-badge.yes { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid var(--emerald); }
-.rsvp-badge.maybe { background: rgba(245, 158, 11, 0.2); color: var(--gold); border: 1px solid var(--amber); }
 .rsvp-badge.no { background: rgba(225, 29, 72, 0.2); color: #fda4af; border: 1px solid var(--crimson); }
 
 .billing-footer { padding: 34px 18px 68px; text-align: center; background: #050507; }
@@ -746,7 +744,7 @@ body {
 
   <div class="solar-reel-system" id="solar-reel-system">
     <div class="solar-sun-core">
-      <span class="solar-sun-label">24 FPS</span>
+      <span class="solar-sun-label">999 FPS</span>
     </div>
     <div class="solar-orbit orbit-1">
       <div class="film-planet">35MM</div>
@@ -881,7 +879,7 @@ body {
     <div class="masthead">
       <div class="masthead-kicker">
         <span>A Class of 2027 Film</span>
-        <span>09:00 AM</span>
+        <span>08:00 AM</span>
       </div>
       <div class="title-mask">
         <h1>THE LAST <em>BELL</em></h1>
@@ -902,14 +900,14 @@ body {
       </aside>
     </div>
     <div class="tech-spec-grid">
-      <div class="tech-spec-cell"><small>FORMAT</small><b>35MM ANAMORPHIC</b></div>
-      <div class="tech-spec-cell"><small>RATIO</small><b>2.39 : 1 CINEMA</b></div>
-      <div class="tech-spec-cell"><small>EDITION</small><b>12C10 ARCHIVE</b></div>
+      <div class="tech-spec-cell"><small>DONE BY</small><b>vutuananh</b></div>
+      <div class="tech-spec-cell"><small>DESIGNED BY</small><b>vutuananh</b></div>
+      <div class="tech-spec-cell"><small>PRODUCED BY</small><b>vutuananh</b></div>
     </div>
     <div class="lead-billing">
       <div>
         <h2>Vũ Tuấn Anh</h2>
-        <p>THPT Chuyên Lê Quý Đôn · Niên khóa 24–27</p>
+        <p>THPT Chuyên Lê Quý Đôn · Niên khóa 2024–2027</p>
       </div>
       <div class="rating-box">PG-18 · KỶ YẾU</div>
     </div>
@@ -917,7 +915,7 @@ body {
 
   <div class="kinetic-ticker">
     <div class="ticker-track">
-      ✦ THE LAST BELL 2027 ✦ LỄ CHỤP ẢNH KỶ YẾU 12C10 ✦ 10.01.2027 · 09:00 AM ✦ THPT CHUYÊN LÊ QUÝ ĐÔN ✦ THE LAST BELL 2027 ✦ LỄ CHỤP ẢNH KỶ YẾU 12C10 ✦ 10.01.2027 · 09:00 AM ✦ THPT CHUYÊN LÊ QUÝ ĐÔN &nbsp;
+      ✦ THE LAST BELL 2027 ✦ LỄ CHỤP ẢNH KỶ YẾU 12C10 ✦ 10.01.2027 · 08:00 AM ✦ THPT CHUYÊN LÊ QUÝ ĐÔN ✦ THE LAST BELL 2027 ✦ LỄ CHỤP ẢNH KỶ YẾU 12C10 ✦ 10.01.2027 · 08:00 AM ✦ THPT CHUYÊN LÊ QUÝ ĐÔN &nbsp;
     </div>
   </div>
 
@@ -933,7 +931,7 @@ body {
 
     <div class="letter-signature-wrap">
       <p class="synopsis-body">
-        Thân gửi <strong style="color:#fff" id="guest-copy">Bạn</strong>, trước khi tiếng trống cuối cùng khép lại những năm tháng học trò tại Chuyên Lê Quý Đôn, mình trân trọng mời bạn tới góp mặt trong buổi chụp ảnh kỷ yếu của tập thể 12C10 để cùng lưu lại những khung hình đẹp nhất.
+        Thân gửi <strong style="color:#fff" id="guest-copy">Bạn</strong>, trước khi tiếng trống cuối cùng khép lại những năm tháng học trò tại Chuyên Lê Quý Đôn, mình trân trọng mời bạn tới góp mặt trong buổi chụp ảnh kỷ yếu của Tuấn Anh và tập thể 12C10 để cùng lưu lại những khung hình đẹp nhất.
       </p>
 
       <div class="inline-sign-layer" id="inline-sign-layer">
@@ -966,7 +964,7 @@ body {
 
     <div class="director-note">
       <span>// DIRECTOR'S NOTE</span>
-      Có mặt sớm 15 phút để chọn góc ánh sáng đẹp nhất và cùng 12C10 tạo dáng cho những thước phim khó quên.
+      Có mặt sớm 30 phút để chọn góc ánh sáng đẹp nhất và cùng Tuấn Anh tạo dáng cho những thước phim khó quên.
     </div>
   </section>
 
@@ -990,7 +988,7 @@ body {
   <section class="block reveal">
     <div class="block-label">
       <span>03 / STORYBOARD (5 SCENES)</span>
-      <span>CHỌN CẢNH QUAY</span>
+      <span>Có thể lướt</span>
     </div>
     <div class="filmstrip-wrap">
       <div class="sprockets top" id="sprocket-top"></div>
@@ -1008,7 +1006,7 @@ body {
     <div class="call-table" id="call-table"></div>
     <div class="wardrobe-strip">
       <div>
-        <small>Trang Phục Khách Mời</small>
+        <small>Gợi Ý Trang Phục Khách Mời</small>
         <strong>Tùy Ý · Thoải Mái · Đậm Chất Riêng</strong>
       </div>
       <div class="swatches">
@@ -1039,7 +1037,7 @@ body {
       </div>
       <div class="cal-bottom-note">
         <span>✒ BÚT KHOANH NGÀY BẤM MÁY: <strong>10/01/2027</strong></span>
-        <span>09:00 AM</span>
+        <span>08:00 AM</span>
       </div>
     </div>
   </section>
@@ -1059,7 +1057,7 @@ body {
         </div>
         <div class="ticket-specs">
           <div><small>Khách mời danh dự</small><b id="guest-ticket">BẠN</b></div>
-          <div><small>Thời gian bấm máy</small><b>09:00 · 10/01/2027</b></div>
+          <div><small>Thời gian bấm máy</small><b>08:00 · 10/01/2027</b></div>
           <div style="grid-column:1/-1"><small>Bối cảnh chính</small><b>TRƯỜNG THPT CHUYÊN LÊ QUÝ ĐÔN, ĐIỆN BIÊN</b></div>
         </div>
         <div class="countdown-strip">
@@ -1074,7 +1072,7 @@ body {
         <div class="tear-slider" id="tear-slider">
           <div class="tear-fill" id="tear-fill"></div>
           <div class="tear-knob" id="tear-knob">✂</div>
-          <span class="tear-label" id="tear-label">KÉO SANG PHẢI ĐỂ XÉ VÉ →</span>
+          <span class="tear-label" id="tear-label">KÉO SANG PHẢI→</span>
         </div>
         <div class="ticket-links">
           <a target="_blank" rel="noopener" href="https://maps.google.com/?q=Truong+THPT+Chuyen+Le+Quy+Don+Dien+Bien">📍 BẢN ĐỒ</a>
@@ -1085,7 +1083,7 @@ body {
     <div class="vip-reward-banner" id="vip-reward-banner">
       <small>✦ CONFIRMED VIP ADMISSION · #12C10-2027</small>
       <strong>Vé VIP Đã Được Xác Nhận Cho <span id="vip-guest-name">Bạn</span>!</strong>
-      <p>Hẹn bạn 09:00 ngày 10/01/2027 tại sân trường Chuyên Lê Quý Đôn để cùng lên khung hình chính thức.</p>
+      <p>Hẹn bạn 08:00 ngày 10/01/2027 tại sân trường Chuyên Lê Quý Đôn để cùng lên khung hình chính thức.</p>
     </div>
   </section>
 
@@ -1098,7 +1096,6 @@ body {
     <form class="review-form" id="review-form">
       <div class="rsvp-picker" id="rsvp-picker">
         <button class="rsvp-opt active" data-rsvp="yes" type="button">✓ SẼ THAM GIA</button>
-        <button class="rsvp-opt" data-rsvp="maybe" type="button">✦ ĐANG SẮP XẾP</button>
         <button class="rsvp-opt" data-rsvp="no" type="button">✕ KHÔNG THỂ ĐẾN</button>
       </div>
       <input type="text" id="rev-name" placeholder="Tên của bạn *" required>
@@ -1106,19 +1103,12 @@ body {
       <button class="review-submit" type="submit">GỬI XÁC NHẬN &amp; CHUYỂN THƯỚC PHIM</button>
     </form>
     <div class="review-feed" id="review-feed">
-      <div class="review-card">
-        <div class="review-card-head">
-          <strong>QUANG MINH · ★★★★★</strong>
-          <span class="rsvp-badge yes">✓ SẼ THAM GIA</span>
-        </div>
-        Hẹn 8h30 có mặt tại sân trường, sẵn sàng lên hình cùng Tuấn Anh và 12C10!
-      </div>
     </div>
   </section>
 
   <footer class="billing-footer">
     <p class="billing-credits">
-      <b>CHUYÊN LÊ QUÝ ĐÔN PICTURES</b> PRESENTS A <b>12C10</b> PRODUCTION <b>“THE LAST BELL”</b> STARRING <b>VŨ TUẤN ANH</b> AND CLASS OF 2027 · CINEMATOGRAPHY BY <b>YOUTH MEMORIES</b> · FILMED ON LOCATION IN <b>ĐIỆN BIÊN</b> · <b>JANUARY 10, 2027</b>
+      <b>CHUYÊN LÊ QUÝ ĐÔN</b> Vũ Tuấn Anh <b>12C10</b> PRODUCTION <b>“THE LAST BELL”</b> STARRING <b>VŨ TUẤN ANH</b> AND CLASS OF 2024-2027 · CINEMATOGRAPHY BY <b>YOUTH MEMORIES</b> · FILMED ON LOCATION IN <b>ĐIỆN BIÊN</b> · <b>JANUARY 10, 2027</b>
     </p>
     <h3>SEE YOU ON SET.</h3>
   </footer>
@@ -1134,7 +1124,7 @@ body {
   document.getElementById('vip-guest-name').textContent = guest;
 
   // Ảnh bìa chính: anh1.jpg
-  document.getElementById('cover-still-img').src = 'anh1.jpg';
+  document.getElementById('cover-still-img').src = 'anh0.jpg';
 
   // Hiệu ứng cây bút đang ký tên chậm bám theo nét mực vàng
   const signLayer = document.getElementById('inline-sign-layer');
@@ -1299,11 +1289,11 @@ body {
 
   // Storyboard 5 cảnh: anh1.jpg -> anh5.jpg
   const scenes = [
-    { img: 'anh1.jpg', code: 'SCENE 01', time: '09:00 AM', title: 'Đồng Phục & Áo Dài' },
-    { img: 'anh2.jpg', code: 'SCENE 02', time: '09:30 AM', title: 'Hành Lang Lớp 12C10' },
-    { img: 'anh3.jpg', code: 'SCENE 03', time: '10:30 AM', title: 'Cùng Gia Đình & Bạn Bè' },
-    { img: 'anh4.jpg', code: 'SCENE 04', time: '11:30 AM', title: 'Lễ Phục & Tung Mũ' },
-    { img: 'anh5.jpg', code: 'SCENE 05', time: '12:30 PM', title: 'After-Credits Party' }
+    { img: 'anh7.jpg', code: 'SCENE 01', time: '09:00 AM', title: 'Đồng Phục & Áo Dài' },
+    { img: 'anh8.jpg', code: 'SCENE 02', time: '09:30 AM', title: 'Hành Lang Lớp 12C10' },
+    { img: 'anh9.jpg', code: 'SCENE 03', time: '10:30 AM', title: 'Cùng Gia Đình & Bạn Bè' },
+    { img: 'anh10.jpg', code: 'SCENE 04', time: '11:30 AM', title: 'Lễ Phục & Tung Mũ' },
+    { img: 'anh11.jpg', code: 'SCENE 05', time: '12:30 PM', title: 'After-Credits Party' }
   ];
   const strip = document.getElementById('filmstrip');
   const spTop = document.getElementById('sprocket-top');
@@ -1326,11 +1316,13 @@ body {
 
   // Call Sheet
   const callItemsData = [
-    { time: '08:30', title: 'Tập trung & Makeup', shortSpot: 'Sân trường', detail: 'Điểm danh, chỉnh trang phục và dặm lại lớp makeup trước khi bấm máy cảnh đầu tiên.', loc: 'Sân Chuyên Lê Quý Đôn', note: 'Có mặt sớm 10-15 phút' },
-    { time: '09:00', title: 'Scene 1: Đồng phục & Áo dài', shortSpot: 'Khu lớp học', detail: 'Ghi hình tập thể 12C10 cùng ảnh nhóm nhỏ tại lớp học, hành lang và sân trường.', loc: 'Tầng 2 & Sân trước', note: 'Ánh sáng đẹp nhất ngày' },
-    { time: '10:30', title: 'Scene 2: Chụp cùng khách mời', shortSpot: 'Sân chính', detail: 'Khung giờ dành riêng để chụp ảnh kỷ niệm cùng người thân, thầy cô và khách mời.', loc: 'Khu vườn & Cổng trường', note: 'Ưu tiên khách mời đến lớp' },
-    { time: '11:30', title: 'Scene 3: Lễ phục & Tung mũ', shortSpot: 'Khán đài', detail: 'Khoác lễ phục cử nhân, chụp ảnh lưu niệm cá nhân và thực hiện cảnh tung mũ tập thể.', loc: 'Khán đài chính', note: 'Cảnh cao trào của cuốn phim' },
-    { time: '12:30', title: 'Wrap Party & Lưu bút', shortSpot: 'Tiệc nhẹ', detail: 'Nghỉ giải lao, ăn nhẹ, giao lưu và ký tên lên sổ lưu bút / áo kỷ yếu.', loc: 'Khu vực hậu trường', note: 'Tự do trò chuyện & chụp thêm' }
+    { time: '08:00', title: 'Chụp tập thể', shortSpot: 'Lớp học', detail: 'Điểm danh, chỉnh trang phục và dặm lại lớp makeup trước khi bấm máy cảnh đầu tiên, Ghi hình tập thể 12C10 cùng ảnh nhóm nhỏ tại lớp học, hành lang.', loc: 'Phòng học H304', note: 'Có mặt sớm 45-60 phút' },
+    { time: '08:30', title: 'Chụp tập thể & Cá nhân & Gia đình', shortSpot: 'Sân trường', detail: 'Khung giờ dành riêng để chụp ảnh kỷ niệm cùng người thân, thầy cô và khách mời.', loc: 'Sân trước', note: 'Ánh sáng đẹp nhất ngày' },
+    { time: '11:00', title: 'Chụp cá nhân', shortSpot: 'Mọi nơi', detail: 'Khung giờ dành riêng cho bản thân hay nhóm bạn.', loc: 'Lớp & Sân trường & Cổng trường', note: 'Ưu tiên bản thân' },
+    { time: '14:00', title: 'Chụp Thanh Xuân thể dục', shortSpot: 'Trong trường', detail: 'Bộ quần áo của trường cùng những bức ảnh thanh xuân.', loc: 'Nhà đa năng', note: 'Cả lớp tham gia chụp' },
+    { time: '15:00', title: 'Thanh xuân Green Schoolyard', shortSpot: 'Trong trường', detail: 'Chụp theo chủ đề cả lớp đã thống nhất chọn.', loc: 'Khu vực trong trường', note: 'Tự do trò chuyện & chụp thêm' },
+    { time: '17:00', title: 'Di chuyển tới Him Lam Resort', shortSpot: 'Di chuyển', detail: 'Dọn dẹp, nghỉ ngơi.', loc: 'Him lam Resort', note: 'Tự do hoạt động' },
+    { time: '19:00', title: 'Tâm sự cả lớp', shortSpot: 'Sân cỏ', detail: 'Tâm sự, bày tỏ cảm xúc với cả lớp trong quãng thời gian cấp 3.', loc: 'Him lam Resort', note: 'Phải khóc sướt mướt' }
   ];
   const callTableEl = document.getElementById('call-table');
   callItemsData.forEach((item, idx) => {
@@ -1499,17 +1491,19 @@ body {
   slider.addEventListener('click', () => { if (!dragging) confirmTear(); });
 
   document.getElementById('ics-btn').addEventListener('click', () => {
-    const ics = ['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT','DTSTART:20270110T020000Z','DTEND:20270110T060000Z','SUMMARY:The Last Bell - Chụp Ảnh Kỷ Yếu 12C10','LOCATION:Trường THPT Chuyên Lê Quý Đôn, Điện Biên','END:VEVENT','END:VCALENDAR'].join('\r\n');
-    const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
-    const a = document.createElement('a'); a.href = url; a.download = 'TheLastBell_12C10.ics'; a.click(); URL.revokeObjectURL(url);
+    const title = encodeURIComponent('The Last Bell - Chụp Ảnh Kỷ Yếu 12C10');
+    const details = encodeURIComponent('Buổi chụp ảnh kỷ yếu của Vũ Tuấn Anh và tập thể lớp 12C10.');
+    const location = encodeURIComponent('Trường THPT Chuyên Lê Quý Đôn, Điện Biên');
+    const dates = '20270110T010000Z/20270110T060000Z'; // 08:00 - 13:00 (GMT+7)
+    const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${dates}&details=${details}&location=${location}`;
+    window.open(gcalUrl, '_blank', 'noopener,noreferrer');
   });
 
   // Lưu bút
   let selectedRsvp = 'yes';
   const rsvpMeta = {
-    yes: { label: '✓ SẼ THAM GIA', defaultMsg: 'Hẹn gặp 12C10 tại buổi chụp kỷ yếu nhé!' },
-    maybe: { label: '✦ ĐANG SẮP XẾP', defaultMsg: 'Mình đang thu xếp lịch để ghé qua chụp cùng mọi người!' },
-    no: { label: '✕ KHÔNG THỂ ĐẾN', defaultMsg: 'Tiếc quá hôm đó mình bận mất rồi, chúc 12C10 có bộ ảnh thật đẹp!' }
+    yes: { label: '✓ SẼ THAM GIA', defaultMsg: 'Hẹn gặp Tuấn Anh tại buổi chụp kỷ yếu nhé!' },
+    no: { label: '✕ KHÔNG THỂ ĐẾN', defaultMsg: 'Tiếc quá hôm đó mình bận mất rồi, chúc Tuấn Anh có bộ ảnh thật đẹp!' }
   };
   document.querySelectorAll('.rsvp-opt').forEach((btn) => {
     btn.addEventListener('click', () => {

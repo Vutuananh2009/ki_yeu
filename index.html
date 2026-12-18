@@ -1538,19 +1538,53 @@ body {
       btn.classList.add('active'); selectedRsvp = btn.dataset.rsvp;
     });
   });
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxsqHfru_U6cNQ_eAj9pEUBZ9l-TaFGhpdZhdia4iyOqFL3yNFYLKAXgf1Z64vHyDP9/exec';
+
   document.getElementById('review-form').addEventListener('submit', (e) => {
     e.preventDefault();
+    const submitBtn = e.target.querySelector('.review-submit');
     const name = document.getElementById('rev-name').value.trim();
     const meta = rsvpMeta[selectedRsvp] || rsvpMeta.yes;
     const text = document.getElementById('rev-text').value.trim() || meta.defaultMsg;
-    const box = document.createElement('div'); box.className = 'review-card';
-    box.innerHTML = `<div class="review-card-head"><strong>${escapeHtml(name.toUpperCase())} · ★★★★★</strong><span class="rsvp-badge ${selectedRsvp}">${meta.label}</span></div>${escapeHtml(text)}`;
-    document.getElementById('review-feed').prepend(box);
-    document.getElementById('takeover-rsvp-detail').textContent = `${name.toUpperCase()} (${meta.label}): “${text}”`;
-    burstCinemaSparks(window.innerWidth / 2, window.innerHeight * 0.72, 46);
-    try { playRealisticClapSound(); } catch (_) {}
-    setTimeout(() => { flash.classList.remove('flash'); void flash.offsetWidth; flash.classList.add('flash'); shell.classList.add('reel-mode'); window.scrollTo({ top: 0, behavior: 'instant' }); }, 360);
-    e.target.reset();
+
+    const finalizeUI = () => {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'GỬI XÁC NHẬN & CHUYỂN THƯỚC PHIM';
+      const box = document.createElement('div');
+      box.className = 'review-card';
+      box.innerHTML = `<div class="review-card-head"><strong>${escapeHtml(name.toUpperCase())} · ★★★★★</strong><span class="rsvp-badge ${selectedRsvp}">${meta.label}</span></div>${escapeHtml(text)}`;
+      document.getElementById('review-feed').prepend(box);
+      document.getElementById('takeover-rsvp-detail').textContent = `${name.toUpperCase()} (${meta.label}): “${text}”`;
+      burstCinemaSparks(window.innerWidth / 2, window.innerHeight * 0.72, 46);
+      try { playRealisticClapSound(); } catch (_) {}
+      setTimeout(() => {
+        flash.classList.remove('flash');
+        void flash.offsetWidth;
+        flash.classList.add('flash');
+        shell.classList.add('reel-mode');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }, 360);
+      e.target.reset();
+    };
+
+    if (!SCRIPT_URL || SCRIPT_URL === 'https://script.google.com/macros/s/AKfycbxsqHfru_U6cNQ_eAj9pEUBZ9l-TaFGhpdZhdia4iyOqFL3yNFYLKAXgf1Z64vHyDP9/exec') {
+      finalizeUI();
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'ĐANG GỬI XÁC NHẬN...';
+
+    fetch(SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: name,
+        status: meta.label,
+        message: text
+      })
+    }).finally(finalizeUI);
   });
   document.getElementById('back-to-poster-btn').addEventListener('click', () => { shell.classList.remove('reel-mode'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
   function escapeHtml(s) { return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }

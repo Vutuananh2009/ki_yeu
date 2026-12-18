@@ -308,8 +308,7 @@ body {
   z-index: 1000;
   background:
     radial-gradient(circle at 50% 35%, rgba(245, 158, 11, 0.14), transparent 60%),
-    rgba(6, 6, 8, 0.86);
-  backdrop-filter: blur(2px);
+    #060608;
   border-left: 1px solid rgba(243, 237, 226, 0.12);
   border-right: 1px solid rgba(243, 237, 226, 0.12);
   display: flex;
@@ -389,7 +388,19 @@ body {
   transform: rotate(-22deg);
   transition: transform 0.13s cubic-bezier(0.2, 1.4, 0.35, 1);
 }
-.clap-gate.snapping .clap-arm { transform: rotate(0deg); }
+.clap-gate.snapping .clap-arm { animation: clapOpenThenSnap 0.42s cubic-bezier(0.22, 1.35, 0.36, 1) forwards; }
+@keyframes clapOpenThenSnap {
+  0%   { transform: rotate(-22deg); }
+  40%  { transform: rotate(-44deg); }
+  74%  { transform: rotate(2.5deg); }
+  88%  { transform: rotate(-3deg); }
+  100% { transform: rotate(0deg); }
+}
+.film-scanner-line.reverse { animation-direction: alternate-reverse; }
+.cel-frame.selected { border-color: var(--crimson); box-shadow: 0 10px 22px rgba(225, 29, 72, 0.28); }
+.reel-lightbox .lb-info { display: none !important; }
+.reel-lightbox .lb-frame-box { padding: 4px; border-width: 1.5px; }
+.reel-lightbox .lb-frame-box img { max-height: 70vh; width: 100%; object-fit: contain; background: #050507; }
 .clap-base-stripes { height: 22px; background: repeating-linear-gradient(55deg, var(--paper) 0 18px, #101014 18px 36px); border-bottom: 2px solid var(--paper); }
 .clap-grid { display: grid; grid-template-columns: 1fr 1fr; font-family: var(--mono); font-size: 11px; }
 .clap-cell { padding: 12px 14px; border-bottom: 1px solid rgba(243, 237, 226, 0.25); border-right: 1px solid rgba(243, 237, 226, 0.25); }
@@ -991,22 +1002,25 @@ body {
       <span class="reel-code-tag">KODAK 5219 · CHẠM FRAME ĐỂ PHÓNG TO</span>
       <span class="reel-live-pill">CONTINUOUS REEL</span>
     </div>
-    <div class="cel-reel-stage" id="cel-stage">
+    <div class="cel-reel-stage" id="cel-stage-02">
       <div class="film-scanner-line"></div>
-      <div class="cel-strip-scroll" id="cel-strip"></div>
+      <div class="cel-strip-scroll" id="cel-strip-02"></div>
     </div>
   </section>
 
-  <!-- 5. STORYBOARD (5 CẢNH) -->
+  <!-- 5. BĂNG THƯỚC PHIM ẢNH (03 - GIỐNG 02, 30 ẢNH, CHẠY NGƯỢC CHIỀU) -->
   <section class="block reveal">
     <div class="block-label">
-      <span>03 / STORYBOARD (40 SCENES)</span>
-      <span>Có thể lướt</span>
+      <span>03 / 35MM FILM REEL</span>
+      <span>REVERSE REEL · 30 FRAMES</span>
     </div>
-    <div class="filmstrip-wrap">
-      <div class="sprockets top" id="sprocket-top"></div>
-      <div class="filmstrip-scroll" id="filmstrip"></div>
-      <div class="sprockets bot" id="sprocket-bot"></div>
+    <div class="reel-toolbar">
+      <span class="reel-code-tag">KODAK 5219 · CHẠM FRAME ĐỂ PHÓNG TO</span>
+      <span class="reel-live-pill">REVERSE REEL</span>
+    </div>
+    <div class="cel-reel-stage" id="cel-stage-03">
+      <div class="film-scanner-line reverse"></div>
+      <div class="cel-strip-scroll" id="cel-strip-03"></div>
     </div>
   </section>
 
@@ -1241,40 +1255,58 @@ body {
   }
   calCard.addEventListener('click', triggerCircle10);
 
-  // Băng thước phim ảnh (Phần 02): 10 ảnh, chạy xuôi, không chú thích
-  const reelFrames = Array.from({ length: 10 }, (_, i) => ({
+  // Thước phim 02 (10 ảnh: anh1 - anh10, chạy xuôi) & 03 (30 ảnh: anh11 - anh40, chạy ngược chiều)
+  const reelFrames02 = Array.from({ length: 10 }, (_, i) => ({
     img: `anh${i + 1}.jpg`,
     code: `REEL 02 · FRAME ${String(i + 1).padStart(2, '0')}`
   }));
 
-  const celStrip = document.getElementById('cel-strip');
+  const reelFrames03 = Array.from({ length: 30 }, (_, i) => ({
+    img: `anh${i + 11}.jpg`,
+    code: `REEL 03 · FRAME ${String(i + 11).padStart(2, '0')}`
+  }));
+
+  const strip02 = document.getElementById('cel-strip-02');
+  const strip03 = document.getElementById('cel-strip-03');
   const takeoverGrid = document.getElementById('takeover-grid');
   const lightbox = document.getElementById('reel-lightbox');
-  let activeLightboxList = reelFrames;
+  let activeLightboxList = reelFrames02;
   let activeFrameIdx = 0;
 
-  [...reelFrames, ...reelFrames].forEach((f, idx) => {
-    const realIdx = idx % reelFrames.length;
-    const item = document.createElement('div');
-    item.className = 'cel-frame';
-    item.innerHTML = `<div class="cel-perfs"></div><div class="cel-pic"><img src="${f.img}" alt="${f.code}"></div><div class="cel-perfs bottom"></div>`;
-    item.addEventListener('click', () => openLightbox(reelFrames, realIdx));
-    celStrip.appendChild(item);
-  });
+  function buildReelStrip(targetEl, frames, prefixLabel) {
+    if (!targetEl) return;
+    targetEl.innerHTML = '';
+    [...frames, ...frames].forEach((f, idx) => {
+      const realIdx = idx % frames.length;
+      const item = document.createElement('div');
+      item.className = 'cel-frame' + (idx === 0 ? ' selected' : '');
+      item.innerHTML = `<div class="cel-perfs"></div><div class="cel-pic"><img src="${f.img}" alt="${prefixLabel} ${realIdx + 1}"></div><div class="cel-perfs bottom"></div>`;
+      item.addEventListener('click', () => {
+        targetEl.querySelectorAll('.cel-frame').forEach((el) => el.classList.remove('selected'));
+        item.classList.add('selected');
+        openLightbox(frames, realIdx, prefixLabel);
+      });
+      targetEl.appendChild(item);
+    });
+  }
 
-  reelFrames.forEach((f, idx) => {
+  buildReelStrip(strip02, reelFrames02, 'REEL 02');
+  buildReelStrip(strip03, reelFrames03, 'REEL 03');
+
+  const allReelFrames = [...reelFrames02, ...reelFrames03];
+  allReelFrames.forEach((f, idx) => {
     const card = document.createElement('div');
     card.className = 'takeover-frame';
     card.innerHTML = `<div class="cel-perfs"></div><img src="${f.img}" alt="${f.code}"><div class="cel-perfs bottom"></div>`;
-    card.addEventListener('click', () => openLightbox(reelFrames, idx));
+    card.addEventListener('click', () => openLightbox(allReelFrames, idx, '35MM REEL'));
     takeoverGrid.appendChild(card);
   });
 
-  function openLightbox(list, idx) {
-    activeLightboxList = list && list.length ? list : reelFrames;
+  function openLightbox(list, idx, prefix = '35MM REEL') {
+    activeLightboxList = list && list.length ? list : reelFrames02;
     activeFrameIdx = (idx + activeLightboxList.length) % activeLightboxList.length;
     const f = activeLightboxList[activeFrameIdx];
-    document.getElementById('lb-code').textContent = `${f.code} · ${activeFrameIdx + 1}/${activeLightboxList.length}`;
+    document.getElementById('lb-code').textContent = `${prefix} · FRAME ${String(activeFrameIdx + 1).padStart(2, '0')}/${activeLightboxList.length}`;
     document.getElementById('lb-img').src = f.img;
     lightbox.classList.add('open');
   }
@@ -1283,63 +1315,34 @@ body {
   document.getElementById('lb-next').addEventListener('click', () => openLightbox(activeLightboxList, activeFrameIdx + 1));
   lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('open'); });
 
-  function stepAutoReel() {
-    if (!lightbox.classList.contains('open')) {
-      const halfWidth = celStrip.scrollWidth / 2;
-      if (halfWidth > 0) {
-        celStrip.scrollLeft += 0.72;
-        if (celStrip.scrollLeft >= halfWidth) celStrip.scrollLeft -= halfWidth;
-      }
-    }
-    requestAnimationFrame(stepAutoReel);
-  }
-  requestAnimationFrame(stepAutoReel);
-
-  // Storyboard (Phần 03): 40 ảnh, chạy ngược chiều, không chú thích, bấm để phóng to
-  const scenes = Array.from({ length: 40 }, (_, i) => ({
-    img: `anh${i + 1}.jpg`,
-    code: `REEL 03 · SCENE ${String(i + 1).padStart(2, '0')}`
-  }));
-  const strip = document.getElementById('filmstrip');
-  const spTop = document.getElementById('sprocket-top');
-  const spBot = document.getElementById('sprocket-bot');
-
-  [...scenes, ...scenes].forEach((sc, idx) => {
-    const realIdx = idx % scenes.length;
-    const card = document.createElement('div');
-    card.className = 'scene-frame' + (idx === 0 ? ' selected' : '');
-    card.innerHTML = `<div class="scene-thumb"><img src="${sc.img}" alt="${sc.code}"></div>`;
-    card.addEventListener('click', () => {
-      document.querySelectorAll('.scene-frame').forEach((el) => el.classList.remove('selected'));
-      card.classList.add('selected');
-      openLightbox(scenes, realIdx);
-    });
-    strip.appendChild(card);
-  });
-
-  // Khởi tạo ở nửa sau để cuộn ngược chiều (giảm scrollLeft) liên tục
   requestAnimationFrame(() => {
-    const halfW = strip.scrollWidth / 2;
-    if (halfW > 0) strip.scrollLeft = halfW;
+    if (strip03) {
+      const half03 = strip03.scrollWidth / 2;
+      if (half03 > 0) strip03.scrollLeft = half03;
+    }
   });
 
-  function stepReverseFilmstrip() {
+  function stepDualReels() {
     if (!lightbox.classList.contains('open')) {
-      const halfW = strip.scrollWidth / 2;
-      if (halfW > 0) {
-        strip.scrollLeft -= 0.72;
-        if (strip.scrollLeft <= 1) strip.scrollLeft += halfW;
+      if (strip02) {
+        const half02 = strip02.scrollWidth / 2;
+        if (half02 > 0) {
+          strip02.scrollLeft += 0.72;
+          if (strip02.scrollLeft >= half02) strip02.scrollLeft -= half02;
+        }
+      }
+      if (strip03) {
+        const half03 = strip03.scrollWidth / 2;
+        if (half03 > 0) {
+          strip03.scrollLeft -= 0.72;
+          if (strip03.scrollLeft <= 1) strip03.scrollLeft += half03;
+        }
       }
     }
-    requestAnimationFrame(stepReverseFilmstrip);
+    requestAnimationFrame(stepDualReels);
   }
-  requestAnimationFrame(stepReverseFilmstrip);
+  requestAnimationFrame(stepDualReels);
 
-  strip.addEventListener('scroll', () => {
-    const offset = -strip.scrollLeft * 0.6;
-    spTop.style.backgroundPositionX = offset + 'px';
-    spBot.style.backgroundPositionX = offset + 'px';
-  }, { passive: true });
 
   // Call Sheet
   const callItemsData = [
@@ -1437,7 +1440,8 @@ body {
     if (started) return;
     started = true;
     bgMusic.play().catch(() => {});
-    gate.classList.add('snapping', 'impact');
+    gate.classList.add('snapping');
+    setTimeout(() => gate.classList.add('impact'), 180);
     playRealisticClapSound();
     setTimeout(() => {
       leader.classList.add('active');

@@ -1550,9 +1550,7 @@ body {
     const finalizeUI = () => {
       submitBtn.disabled = false;
       submitBtn.textContent = 'GỬI XÁC NHẬN & CHUYỂN THƯỚC PHIM';
-      const box = document.createElement('div');
-      box.className = 'review-card';
-      box.innerHTML = `<div class="review-card-head"><strong>${escapeHtml(name.toUpperCase())} · ★★★★★</strong><span class="rsvp-badge ${selectedRsvp}">${meta.label}</span></div>${escapeHtml(text)}`;
+      const box = renderReviewCard(name, meta.label, text);
       document.getElementById('review-feed').prepend(box);
       document.getElementById('takeover-rsvp-detail').textContent = `${name.toUpperCase()} (${meta.label}): “${text}”`;
       burstCinemaSparks(window.innerWidth / 2, window.innerHeight * 0.72, 46);
@@ -1567,7 +1565,7 @@ body {
       e.target.reset();
     };
 
-    if (!SCRIPT_URL || SCRIPT_URL === 'https://script.google.com/macros/s/AKfycbxsqHfru_U6cNQ_eAj9pEUBZ9l-TaFGhpdZhdia4iyOqFL3yNFYLKAXgf1Z64vHyDP9/exec') {
+    if (!SCRIPT_URL) {
       finalizeUI();
       return;
     }
@@ -1578,7 +1576,7 @@ body {
     fetch(SCRIPT_URL, {
       method: 'POST',
       mode: 'no-cors',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({
         name: name,
         status: meta.label,
@@ -1587,6 +1585,32 @@ body {
     }).finally(finalizeUI);
   });
   document.getElementById('back-to-poster-btn').addEventListener('click', () => { shell.classList.remove('reel-mode'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  function renderReviewCard(name, statusLabel, message) {
+    const isNo = /KHÔNG|✕/i.test(statusLabel);
+    const badgeClass = isNo ? 'no' : 'yes';
+    const box = document.createElement('div');
+    box.className = 'review-card';
+    box.innerHTML = `<div class="review-card-head"><strong>${escapeHtml(String(name || '').toUpperCase())} · ★★★★★</strong><span class="rsvp-badge ${badgeClass}">${escapeHtml(statusLabel || '✓ SẼ THAM GIA')}</span></div>${escapeHtml(message || '')}`;
+    return box;
+  }
+
+  async function loadReviewsFromSheet() {
+    if (!SCRIPT_URL) return;
+    try {
+      const res = await fetch(SCRIPT_URL, { cache: 'no-store' });
+      if (!res.ok) return;
+      const items = await res.json();
+      if (!Array.isArray(items) || !items.length) return;
+      const feed = document.getElementById('review-feed');
+      feed.innerHTML = '';
+      items.slice(0, 30).forEach((item) => {
+        if (!item || !item.name) return;
+        feed.appendChild(renderReviewCard(item.name, item.status, item.message));
+      });
+    } catch (_) {}
+  }
+  loadReviewsFromSheet();
   function escapeHtml(s) { return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 
   // Canvas & Orbit
